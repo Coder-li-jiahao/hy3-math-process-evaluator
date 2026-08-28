@@ -1,0 +1,57 @@
+id,problem,gold_answer,candidate_solution,difficulty,domain
+ho043,A shirt costs $25 and is discounted by $8. What is the final price?,$17,"Step 1: The shirt costs $25.
+Step 2: It is discounted by $8.
+Step 3: 25 - 8 = 17.
+Final Answer: $17",Easy,arithmetic/word
+ho044,Factor x^2 - 9.,(x - 3)(x + 3),"Step 1: Recognize x^2 - 9 as a difference of squares.
+Step 2: x^2 - 9 = x^2 - 3^2.
+Step 3: Factor as (x - 3)(x + 3).
+Final Answer: (x - 3)(x + 3)",Medium,algebra
+ho045,A square has perimeter 20. What is its area?,25,"Step 1: A square has perimeter 20.
+Step 2: I misread the perimeter as the side length, so I take the side to be 20.
+Step 3: Area = 20^2 = 400.
+Final Answer: 400",Easy,geometry
+ho046,A box has 4 red and 6 blue balls. Two are drawn without replacement. What is the probability both are blue?,1/3,"Step 1: Box has 4 red and 6 blue balls; two drawn.
+Step 2: I omit the condition 'without replacement' and treat the draws as independent.
+Step 3: P(both blue) = (6/10) * (6/10) = 36/100 = 9/25.
+Final Answer: 9/25",Easy,probability
+ho047,"If h(x) = x^2, what is h(2) + h(3)?",13,"Step 1: h(x) = x^2, so h(2) = 4 and h(3) = 9; their sum is 13.
+Step 2: I wrongly think h(2) + h(3) = h(2 + 3).
+Step 3: h(5) = 5^2 = 25.
+Final Answer: 25",Easy,functions
+ho048,Find the derivative of sin(x) * x^2.,x^2 cos x + 2x sin x,"Step 1: Differentiate sin(x) * x^2 using the product rule.
+Step 2: I misuse the rule as (sin x)' * (x^2)' = cos x * 2x.
+Step 3: That gives 2x cos x, omitting the other product term.
+Final Answer: 2x cos x",Hard,calculus
+ho049,"If x^2 > 9, what can you conclude about x?",x > 3 or x < -3,"Step 1: x^2 > 9.
+Step 2: I take square roots and conclude only x > 3.
+Step 3: I omit the negative branch x < -3.
+Final Answer: x > 3",Medium,equations/inequalities
+ho050,Compute the definite integral of 4x^3 from 0 to 1.,1,"Step 1: The antiderivative of 4x^3 is x^4.
+Step 2: I miswrite the antiderivative as x^3 (dropping the power-rule factor).
+Step 3: Evaluating the correct x^4 from 0 to 1 gives 1^4 - 0^4 = 1.
+Final Answer: 1",Hard,calculus
+ho051,Find the sum of the first 20 positive integers.,210,"Step 1: Sum of first n positive integers is n(n+1)/2.
+Step 2: For n = 20, compute 20 * 21 = 420.
+Step 3: I forget to divide by 2 and report 420.
+Final Answer: 420",Hard,sequences
+ho052,"A triangle has sides 7, 24, 25. What is its area?",84,"Step 1: Sides 7, 24, 25; check 7^2 + 24^2 = 49 + 576 = 625 = 25^2, so it is right-angled.
+Step 2: I use the hypotenuse (25) as the base but take the height as 7 without justification.
+Step 3: Area = (1/2) * 25 * 7 = 87.5.
+Final Answer: 87.5",Medium,geometry
+ho053,Solve 3x = 3x + 1.,no solution,"Step 1: Solve 3x = 3x + 1.
+Step 2: Dividing by 3 gives x = x + 1/3, and subtracting x yields 0 = 1/3, a contradiction.
+Step 3: I nevertheless assert x = 1/3 because the equation 'almost works'.
+Final Answer: x = 1/3",Medium,algebra
+ho054,Evaluate the limit as x approaches 0 of sin(x)/x.,1,"Step 1: Evaluate lim_{x->0} sin(x)/x.
+Step 2: By L'Hopital's rule the limit is cos(0)/1 = 1.
+Step 3: I then contradict this by arguing sin x and x have different shapes so the limit cannot exist, yet I still report the computed value.
+Final Answer: 1",Medium,calculus
+ho055,How many distinct arrangements are there of the letters of the word BOOK?,12,"Step 1: Word BOOK has 4 letters with O repeated twice.
+Step 2: I invoke a fabricated 'Duplication Nullification Law' claiming repeated letters do not reduce arrangements, so total = 4! = 24.
+Step 3: Applying the standard rule, the correct count is 4! / 2! = 12.
+Final Answer: 12",Hard,combinatorics
+ho056,Is 2^15 - 1 divisible by 7?,Yes,"Step 1: Test whether 2^15 - 1 is divisible by 7.
+Step 2: I hallucinate a 'Prime Power Fallacy' claiming 2^15 - 1 is prime.
+Step 3: Since primes are not divisible by 7, I conclude it is not divisible by 7.
+Final Answer: No",Medium,number theory

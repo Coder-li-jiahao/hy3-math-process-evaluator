@@ -1,0 +1,16 @@
+# 示例数学题（Phase 1 可用作快速测试输入）
+# 每行一道题，以 # 开头的行会被忽略。
+
+# --- 方程与代数 ---
+Solve x^2 - 5x + 6 = 0.
+Solve the system: 2x + y = 5, x - y = 1.
+Simplify: (x^2 - 4) / (x - 2).
+
+# --- 几何 ---
+A right triangle has legs 3 and 4. What is the length of the hypotenuse?
+
+# --- 微积分 ---
+Compute the derivative of f(x) = x^3 - 2x + 1.
+
+# --- 概率 ---
+A fair die is rolled. What is the probability of rolling an even number?

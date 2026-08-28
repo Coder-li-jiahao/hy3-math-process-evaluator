@@ -1,0 +1,14 @@
+# Hy3 数学过程评估器 - 依赖
+# 安装：pip install -r requirements.txt
+
+# OpenAI 兼容 SDK，用于调用 Hy3 (tokenhub.tencentmaas.com/v1)
+openai>=1.40.0
+
+# 加载 .env 环境变量
+python-dotenv>=1.0.1
+
+# Phase 2：Answer Checker 的代数等价判断
+sympy>=1.12
+
+# Phase 2：统一评测数据结构（SolutionStep / EvaluationResult）
+pydantic>=2.0

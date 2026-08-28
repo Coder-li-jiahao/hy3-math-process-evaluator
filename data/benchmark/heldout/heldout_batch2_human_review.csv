@@ -1,0 +1,57 @@
+id,problem,gold_answer,candidate_solution,difficulty,domain
+ho015,"A bus starts with 23 passengers. At stop A, 7 get off and 5 get on. At stop B, 4 get off and 9 get on. How many passengers are on the bus now?",26,"Step 1: The bus starts with 23 passengers.
+Step 2: At stop A, 7 get off (23 - 7 = 16) and 5 get on (16 + 5 = 21).
+Step 3: At stop B, 4 get off (21 - 4 = 17) and 9 get on (17 + 9 = 26).
+Final Answer: 26",Easy,arithmetic/word
+ho016,Solve for x: 3(x - 2) = 2(x + 4) - 1.,x = 13,"Step 1: Expand both sides: 3(x - 2) = 3x - 6 and 2(x + 4) - 1 = 2x + 8 - 1 = 2x + 7.
+Step 2: Set equal: 3x - 6 = 2x + 7, then subtract 2x from both sides: x - 6 = 7.
+Step 3: Add 6 to both sides: x = 13.
+Final Answer: x = 13",Medium,algebra
+ho017,A right triangle has legs of lengths 5 and 12. What is the length of the hypotenuse?,13,"Step 1: The right triangle has legs of lengths 5 and 12.
+Step 2: I interpret the question as asking for the area of the triangle rather than the hypotenuse.
+Step 3: Area = (1/2) * 5 * 12 = 30.
+Final Answer: 30",Medium,geometry
+ho018,"A bag contains 5 red, 3 blue, and 2 green marbles. If two marbles are drawn without replacement, what is the probability both are red?",2/9,"Step 1: There are 5 red, 3 blue, and 2 green marbles, total 10.
+Step 2: I misread the problem as drawing two marbles WITH replacement.
+Step 3: Probability both red = (5/10) * (5/10) = 25/100 = 1/4.
+Final Answer: 1/4",Hard,probability
+ho019,"A shop sells notebooks at 3 for $5, and there is a 10% discount on totals over $10. What is the cost of 7 notebooks?",21/2 (or $10.50),"Step 1: Notebooks cost 3 for $5, and there is a 10% discount on totals over $10.
+Step 2: 7 notebooks = two groups of 3 ($10) plus 1 extra notebook at $5/3, so before discount the cost is 10 + 5/3 = 35/3 dollars.
+Step 3: I omit the 10% discount condition and report the pre-discount price.
+Final Answer: 35/3 (about $11.67)",Easy,arithmetic/word
+ho020,A square and a rectangle both have the same perimeter of 20 cm. The rectangle has length 6 cm. What is the area of the square?,25,"Step 1: The square has perimeter 20, so its side length is 20 / 4 = 5.
+Step 2: I unnecessarily bring in the rectangle's length of 6 cm and compute its (irrelevant) area as 6 * 5 = 30, mixing up the two shapes' conditions.
+Step 3: For the square itself, area = side^2 = 5^2 = 25.
+Final Answer: 25",Medium,geometry
+ho021,How many positive integers less than 50 are divisible by both 3 and 4?,4,"Step 1: Numbers under 50 divisible by 3: 3,6,...,48 -> 16 numbers.
+Step 2: Numbers under 50 divisible by 4: 4,8,...,48 -> 12 numbers.
+Step 3: I incorrectly conclude 'divisible by both 3 and 4' means just adding these counts: 16 + 12 = 28.
+Final Answer: 28",Medium,number theory
+ho022,A circle has circumference 12*pi. What is its area?,36*pi,"Step 1: Circumference C = 2 * pi * r = 12 * pi, so r = 6.
+Step 2: I mistakenly recall the area formula as A = 2 * pi * r^2, giving 2 * pi * 36 = 72 * pi.
+Step 3: I then correctly use the proper formula A = pi * r^2 = pi * 36 = 36 * pi.
+Final Answer: 36*pi",Hard,geometry
+ho023,Evaluate (x + 2)^2 when x = 3.,25,"Step 1: Substitute x = 3 into (x + 2)^2.
+Step 2: I misapply the square, writing (x + 2)^2 = x^2 + 2 instead of x^2 + 4x + 4.
+Step 3: That gives 3^2 + 2 = 9 + 2 = 11.
+Final Answer: 11",Easy,algebra
+ho024,Find the surface area of a cylinder with radius 3 and height 5 (include both bases).,48*pi,"Step 1: Cylinder radius r = 3, height h = 5.
+Step 2: I use the surface-area formula A = pi * r^2 + 2 * pi * r * h (with only one base instead of two).
+Step 3: A = pi * 9 + 2 * pi * 15 = 9*pi + 30*pi = 39*pi.
+Final Answer: 39*pi",Medium,geometry
+ho025,"If f(x) = 2x + 1, what is f(3) + f(4)?",16,"Step 1: f(x) = 2x + 1, so f(3) = 7 and f(4) = 9, and their sum is 16.
+Step 2: I make the invalid inference that because f is linear, f(3) + f(4) = f(3 + 4).
+Step 3: Then f(7) = 2*7 + 1 = 15.
+Final Answer: 15",Medium,functions
+ho026,What is the derivative of x^3 at x = 2?,12,"Step 1: The derivative of x^3 is 3x^2, which at x = 2 equals 12.
+Step 2: I instead treat the derivative as an average rate of change from 0 to 2.
+Step 3: I compute (2^3 - 0^3) / (2 - 0) = 8 / 2 = 4.
+Final Answer: 4",Hard,calculus
+ho027,A recipe needs 2/3 cup of sugar per batch. How much sugar is needed for 4 batches?,8/3 (or 2 2/3 cups),"Step 1: Each batch needs 2/3 cup of sugar.
+Step 2: For 4 batches, 4 * (2/3) = 8/3 cups.
+Step 3: I convert 8/3 to a mixed number incorrectly as 2 1/3 instead of 2 2/3.
+Final Answer: 2 1/3 cups",Easy,arithmetic/word
+ho028,"What is the 10th term of the sequence 2, 5, 8, 11, ...?",29,"Step 1: The sequence 2, 5, 8, 11, ... increases by 3 each step, so it is arithmetic with d = 3.
+Step 2: I skip the careful index check and write a_10 = 2 + 10 * 3 = 32, forgetting the (n-1) rule.
+Step 3: I then 'adjust' by subtracting 3 to compensate, giving 32 - 3 = 29.
+Final Answer: 29",Hard,sequences

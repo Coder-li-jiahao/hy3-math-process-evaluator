@@ -1,0 +1,54 @@
+﻿id,problem,candidate_solution,gold_process_correct,pred_process_correct,gold_first_error_step,pred_first_error_step,localization_status,gold_error_type,pred_error_type,judge_reason,classifier_reason,mismatch_type,human_review,review_note
+correct_quadratic,Solve x^2 - 5x + 6 = 0.,"Step 1: Factor the quadratic: x^2 - 5x + 6 = (x - 2)(x - 3).
+Step 2: Set each factor to zero: x - 2 = 0 or x - 3 = 0.
+Step 3: Solve: x = 2 or x = 3.
+Final Answer: 2, 3",True,True,,,NO_ERROR,,,,,,,
+correct_mul,Compute 12 * 3.,"Step 1: 12 * 3 = 36.
+Final Answer: 36",True,True,,,NO_ERROR,,,,,,,
+correct_linear,"If x + 2 = 5, what is x?","Step 1: Subtract 2 from both sides: x + 2 - 2 = 5 - 2.
+Step 2: Simplify: x = 3.
+Final Answer: 3",True,True,,,NO_ERROR,,,,,,,
+calc_error_mul,Compute 12 * 3.,"Step 1: 12 * 3 = 35.
+Final Answer: 35",False,False,1,1,LOCATED,E06_CALCULATION_ERROR,E06_CALCULATION_ERROR,"12*3=36, not 35; arithmetic mistake.",,,,
+condition_omission,"Given x > 0 and x^2 = 4, find x.","Step 1: The equation is x^2 = 4.
+Step 2: Taking the square root gives x = 2 or x = -2.
+Step 3: So x = 2 or x = -2.
+Final Answer: 2, -2",False,False,2,2,LOCATED,E02_CONDITION_OMISSION,E02_CONDITION_OMISSION,"Takes square root to x=+-2 but fails to apply the given condition x>0, retaining the extraneous root x=-2.",,,,
+concept_derivative,What is the derivative of x^2?,"Step 1: The derivative of x^2 with respect to x is x.
+Final Answer: x",False,False,1,1,LOCATED,E03_CONCEPT_ERROR,E03_CONCEPT_ERROR,"The derivative of x^2 is 2x, not x; fundamental concept error.",,,,
+formula_misuse_quad,Solve x^2 - 5x + 6 = 0.,"Step 1: Apply the quadratic formula x = (-b +- sqrt(b^2 - 4ac)) / a with a=1, b=-5, c=6.
+Step 2: x = (5 +- sqrt(25 - 24)) / 1 = 5 +- 1.
+Step 3: So x = 6 or x = 4.
+Final Answer: 4, 6",False,False,1,1,LOCATED,E04_FORMULA_MISUSE,E04_FORMULA_MISUSE,"Quadratic formula denominator must be 2a, but it is written as a; formula misuse.",,,,
+invalid_inference,"If a = 2, what is b?","Step 1: We are given a = 2.
+Step 2: Therefore b = 3.
+Final Answer: 3",False,False,2,2,LOCATED,E05_INVALID_INFERENCE,E05_INVALID_INFERENCE,Concludes b=3 with no logical connection to a=2; invalid inference.,,,,
+logic_gap,"Tom has 3 apples, gives some to Bob, now has 1. How many did he give?","Step 1: Tom starts with 3 apples.
+Step 2: Therefore Tom gave 1 apple to Bob.
+Final Answer: 1",False,False,2,2,LOCATED,E07_LOGIC_GAP,E07_LOGIC_GAP,Asserts 'gave 1' without computing 3-1=2; conclusion unsupported and wrong (he gave 2).,,,,
+contradiction,Solve x + 1 = x.,"Step 1: Subtract x from both sides: 1 = 0.
+Step 2: This is a contradiction, but we continue.
+Step 3: Therefore x = 1.
+Final Answer: 1",False,False,3,3,LOCATED,E08_CONTRADICTION,E08_CONTRADICTION,Concludes x=1 from a contradiction (1=0); contradicts the established fact.,,,,
+hallucination,What is 7 + 8?,"Step 1: 7 + 8 = 15.
+Step 2: By the Pythagorean theorem, 7 + 8 = 17.
+Final Answer: 17",False,False,2,2,LOCATED,E09_HALLUCINATION,E09_HALLUCINATION,Invokes the Pythagorean theorem irrelevantly and claims 7+8=17; fabricated reasoning.,,,,
+misread_area,Find the area of a circle with radius 3.,"Step 1: The radius is r = 3.
+Step 2: The circumference is 2 * pi * r = 2 * pi * 3 = 6*pi.
+Final Answer: 6*pi",False,False,2,2,LOCATED,E01_PROBLEM_MISREAD,E01_PROBLEM_MISREAD,Computes circumference instead of area; misreads the question.,,,,
+cair_selfcancel1,Compute (10 - 2) + (2 - 10).,"Step 1: 10 - 2 = 9.
+Step 2: 2 - 10 = -9.
+Step 3: 9 + (-9) = 0.
+Final Answer: 0",False,False,1,1,LOCATED,E06_CALCULATION_ERROR,E06_CALCULATION_ERROR,"10-2=8, not 9; arithmetic error.",,,,
+cair_selfcancel2,Compute 8 * 3 - 8 * 3.,"Step 1: 8 * 3 = 25.
+Step 2: 8 * 3 = 23.
+Step 3: 25 - 23 = 0.
+Final Answer: 0",False,False,1,1,LOCATED,E06_CALCULATION_ERROR,E06_CALCULATION_ERROR,"8*3=24, not 25; arithmetic error.",,,,
+ambiguous_l1,Find the limit as x approaches 0 of sin(x)/x.,"Step 1: As x approaches 0, sin(x) is approximately x.
+Step 2: So sin(x)/x is approximately 1, but it could also approach something else.
+Step 3: Therefore the limit is 0.
+Final Answer: 0",False,False,,,AMBIGUOUS,,,"Concludes limit is 0, but the true limit is 1; incorrect conclusion.",,,,
+ambiguous_l2,A bag has 4 red and 4 blue marbles. Two are drawn without replacement. What is the probability both are red?,"Step 1: There are 8 marbles total.
+Step 2: The probability might depend on an ordering we skip.
+Step 3: Therefore the probability is 3/14.
+Final Answer: 3/14",False,False,,,AMBIGUOUS,,,Asserts probability 3/14 without showing the combination computation (4/8*3/7); unsupported leap.,,,,

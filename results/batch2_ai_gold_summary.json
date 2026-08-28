@@ -1,0 +1,16 @@
+{
+  "label": "batch2",
+  "sample_count": 14,
+  "unanimous_count": 11,
+  "majority_confirmed_count": 3,
+  "low_consensus_count": 0,
+  "unanimous_rate": 0.7857,
+  "low_consensus_rate": 0.0,
+  "ambiguous_count": 0,
+  "unknown_error_type_count": 0,
+  "cair_count": 2,
+  "process_agreement_rate": 0.9286,
+  "localization_agreement_rate": 0.9286,
+  "error_type_agreement_rate": 0.7857,
+  "agreement_note": "multi-pass AI annotation agreement (NOT human agreement)"
+}

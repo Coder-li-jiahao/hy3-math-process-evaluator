@@ -1,0 +1,47 @@
+{
+  "sample_count": 56,
+  "unanimous_count": 37,
+  "majority_confirmed_count": 19,
+  "low_consensus_count": 0,
+  "unanimous_rate": 0.6607,
+  "low_consensus_rate": 0.0,
+  "clean_count": 10,
+  "ambiguous_count": 0,
+  "unknown_error_type_count": 1,
+  "cair_count": 8,
+  "error_type_distribution": {
+    "null": 10,
+    "E01_PROBLEM_MISREAD": 5,
+    "E02_CONDITION_OMISSION": 5,
+    "E05_INVALID_INFERENCE": 5,
+    "E04_FORMULA_MISUSE": 9,
+    "E03_CONCEPT_ERROR": 5,
+    "E06_CALCULATION_ERROR": 2,
+    "E09_HALLUCINATION": 6,
+    "E08_CONTRADICTION": 4,
+    "E07_LOGIC_GAP": 4,
+    "UNKNOWN": 1
+  },
+  "difficulty_distribution": {
+    "Easy": 16,
+    "Medium": 24,
+    "Hard": 16
+  },
+  "domain_distribution": {
+    "word problem": 1,
+    "algebra": 8,
+    "geometry": 10,
+    "equations/inequalities": 4,
+    "calculus": 6,
+    "functions": 5,
+    "number theory": 5,
+    "probability": 4,
+    "sequences": 4,
+    "combinatorics": 3,
+    "arithmetic/word": 6
+  },
+  "process_agreement_rate": 0.8929,
+  "localization_agreement_rate": 0.8929,
+  "error_type_agreement_rate": 0.6964,
+  "agreement_note": "multi-pass AI annotation agreement (NOT human agreement)"
+}

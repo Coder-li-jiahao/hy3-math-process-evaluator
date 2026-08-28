@@ -1,0 +1,57 @@
+id,problem,gold_answer,candidate_solution,difficulty,domain
+ho029,"If 1 dozen eggs costs $3, how much do 4 dozen cost?",$12,"Step 1: One dozen eggs costs $3.
+Step 2: Four dozen is 4 times one dozen.
+Step 3: 4 * $3 = $12.
+Final Answer: $12",Easy,arithmetic/word
+ho030,Solve the inequality 2x + 3 > 11.,x > 4,"Step 1: Start with 2x + 3 > 11.
+Step 2: Subtract 3 from both sides: 2x > 8.
+Step 3: Divide both sides by 2: x > 4.
+Final Answer: x > 4",Medium,equations/inequalities
+ho031,How many ways can 3 people be arranged in a line?,6,"Step 1: Three people can be placed in positions.
+Step 2: I misread the question as asking how many ways to choose 2 of the 3 people, ignoring order.
+Step 3: That is C(3,2) = 3.
+Final Answer: 3",Easy,combinatorics
+ho032,"Two fair dice are rolled. What is the probability the sum is 8, given that the first die shows an even number?",1/6,"Step 1: Two dice are rolled; we want P(sum = 8 | first die is even).
+Step 2: I omit the given condition 'first die is even' and compute the unconditional probability.
+Step 3: Unconditional P(sum = 8) = 5/36.
+Final Answer: 5/36",Medium,probability
+ho033,Is 91 a prime number?,"No, 91 = 7 * 13","Step 1: Check whether 91 is prime by testing small divisors.
+Step 2: I incorrectly conclude 91 has no divisors other than 1 and itself, forgetting to test 7.
+Step 3: Therefore I state 91 is prime.
+Final Answer: Yes, 91 is prime",Easy,number theory
+ho034,Find the volume of a cone with radius 3 and height 4.,12*pi,"Step 1: Cone radius r = 3, height h = 4.
+Step 2: I misuse the formula and use the cylinder volume V = pi * r^2 * h.
+Step 3: V = pi * 9 * 4 = 36 * pi.
+Final Answer: 36*pi",Hard,geometry
+ho035,"If g(x) = x^2, what is g(a+1) - g(a)?",2a + 1,"Step 1: g(x) = x^2, so g(a+1) = (a+1)^2 and g(a) = a^2.
+Step 2: I make the invalid inference that g(a+1) - g(a) = g(1).
+Step 3: g(1) = 1^2 = 1.
+Final Answer: 1",Medium,functions
+ho036,Compute the definite integral of 3x^2 from 0 to 2.,8,"Step 1: The antiderivative of 3x^2 is x^3.
+Step 2: I erroneously write the antiderivative as x^2 (dropping the factor from the power rule).
+Step 3: Using the correct antiderivative, [x^3]_0^2 = 8 - 0 = 8.
+Final Answer: 8",Hard,calculus
+ho037,"A book has 248 pages. If you read 37 pages per day, about how many days are needed to finish it?",7,"Step 1: Total pages = 248, reading 37 per day.
+Step 2: 248 / 37 = 6 with remainder 26, i.e. about 6.7 days.
+Step 3: I round down to 6 days instead of rounding up to 7.
+Final Answer: 6",Easy,arithmetic/word
+ho038,The sequence a_n satisfies a_1 = 1 and a_{n+1} = 2 a_n + 1. What is a_5?,31,"Step 1: a_1 = 1 and a_{n+1} = 2 a_n + 1.
+Step 2: a_2 = 2(1) + 1 = 3; a_3 = 2(3) + 1 = 7.
+Step 3: I skip computing a_4 and jump to a_5 = 2(7) + 1 = 15.
+Final Answer: 15",Hard,sequences
+ho039,Solve x + 2 = 7.,x = 5,"Step 1: Solve x + 2 = 7, which gives x = 5.
+Step 2: I then claim 5 + 2 = 9, which contradicts the equation, so I say there is no solution.
+Step 3: The correct value x = 5 is abandoned.
+Final Answer: no solution",Medium,algebra
+ho040,"In triangle ABC, angle A = 60 degrees and angle B = 70 degrees. What is angle C?",50 degrees,"Step 1: Triangle angles A = 60 and B = 70, so A + B = 130.
+Step 2: I invoke a fabricated 'spherical correction' claiming the Euclidean angle sum of 180 does not apply, giving C = 360 - 130 = 230.
+Step 3: I assert both 50 and 230 are valid, but report the spherical value.
+Final Answer: 230 degrees",Hard,geometry
+ho041,What is the remainder when 2^10 is divided by 3?,1,"Step 1: We want 2^10 mod 3.
+Step 2: I invoke a made-up 'Fermat quick rule' stating powers of 2 modulo 3 alternate starting with 1 at even exponents.
+Step 3: Since the exponent 10 is even, the remainder is 1.
+Final Answer: 1",Medium,number theory
+ho042,What is the domain of f(x) = sqrt(x - 4)?,"x >= 4 (i.e. [4, infinity))","Step 1: f(x) = sqrt(x - 4) requires the inside to be non-negative.
+Step 2: I hallucinate a 'Fundamental Root Theorem' claiming the domain of any square root is all real numbers except perfect negative squares.
+Step 3: I conclude the domain is all real numbers.
+Final Answer: all real numbers",Medium,functions

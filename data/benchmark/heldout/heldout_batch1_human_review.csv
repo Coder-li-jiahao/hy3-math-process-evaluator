@@ -1,0 +1,55 @@
+﻿id,problem,gold_answer,candidate_solution,difficulty,domain,gold_process_correct,gold_localization_status,gold_first_error_step,gold_error_type,gold_correct_answer_invalid_reasoning,human_annotation_note,annotation_status
+ho001,A train travels 60 km in 1.5 hours at constant speed. What is its speed in km/h?,40,"Step 1: Speed equals distance divided by time: v = d / t.
+Step 2: Substitute d = 60 km and t = 1.5 h: v = 60 / 1.5.
+Step 3: 60 / 1.5 = 600 / 15 = 40.
+Final Answer: 40",easy,word problem,,,,,,,NEEDS_HUMAN_REVIEW
+ho002,Solve for x: 3(x - 2) = 4x + 1.,-7,"Step 1: Expand the left side: 3x - 6 = 4x + 1.
+Step 2: Bring x terms together: 3x - 4x = 1 + 6, so -x = 7.
+Step 3: Multiply by -1: x = -7.
+Final Answer: -7",easy,algebra,,,,,,,NEEDS_HUMAN_REVIEW
+ho003,A rectangle has length 8 and width 5. What is its perimeter?,26,"Step 1: The rectangle has length L = 8 and width W = 5.
+Step 2: The area of a rectangle is A = L * W.
+Step 3: Substituting, A = 8 * 5 = 40.
+Final Answer: 40",medium,geometry,,,,,,,NEEDS_HUMAN_REVIEW
+ho004,"Given x > 0 and x^2 = 9, find x.",3,"Step 1: The equation is x^2 = 9.
+Step 2: Taking the square root gives x = 3 or x = -3.
+Step 3: Both values satisfy the equation.
+Final Answer: 3, -3",medium,equations/inequalities,,,,,,,NEEDS_HUMAN_REVIEW
+ho005,Compute the limit as x approaches 0 of (1 - cos x) / x^2.,1/2,"Step 1: Recall the standard limit lim_{x->0} (1 - cos x)/x = 0.
+Step 2: Therefore lim_{x->0} (1 - cos x)/x^2 = (lim_{x->0} (1 - cos x)/x) / x = 0 / x.
+Step 3: As x -> 0, 0/x -> 0.
+Final Answer: 0",hard,calculus,,,,,,,NEEDS_HUMAN_REVIEW
+ho006,Find the domain of f(x) = sqrt(x^2 - 4) / (x - 2).,"(-inf, -2] U (2, inf)","Step 1: Factor x^2 - 4 = (x - 2)(x + 2).
+Step 2: Then sqrt(x^2 - 4)/(x - 2) = sqrt((x - 2)(x + 2))/(x - 2); using sqrt(a*b) = sqrt(a)*sqrt(b) and canceling (x - 2), this equals sqrt(x + 2).
+Step 3: The domain of sqrt(x + 2) is x + 2 >= 0, so x >= -2.
+Final Answer: x >= -2",hard,functions,,,,,,,NEEDS_HUMAN_REVIEW
+ho007,"If a = 3 and b = 4, what is a^2 + b^2?",25,"Step 1: We are given a = 3 and b = 4.
+Step 2: The sum a + b = 7, so a^2 + b^2 must equal 7^2 = 49.
+Final Answer: 49",easy,algebra,,,,,,,NEEDS_HUMAN_REVIEW
+ho008,"For every integer n >= 1, is n^2 + n + 41 always prime?",no,"Step 1: For small n, n^2 + n + 41 gives primes (n = 1 -> 43, n = 2 -> 47).
+Step 2: By induction, assume it holds for n, then it holds for n + 1 because the expression is quadratic and remains close to n^2.
+Step 3: Therefore n^2 + n + 41 is prime for all integers n >= 1.
+Final Answer: yes, for all n >= 1",hard,number theory,,,,,,,NEEDS_HUMAN_REVIEW
+ho009,Simplify 2(x + 3) - (x - 1).,x + 7,"Step 1: Expand: 2(x + 3) = 2x + 6.
+Step 2: Expand: -(x - 1) = -x - 1.
+Step 3: Combine like terms: 2x + 6 - x - 1 = x + 5.
+Final Answer: x + 5",medium,algebra,,,,,,,NEEDS_HUMAN_REVIEW
+ho010,Two fair dice are rolled. What is the probability that the sum is 7?,1/6,"Step 1: The number of outcomes whose sum is 7 is 7 (namely 1+6, 2+5, 3+4, 4+3, 5+2, 6+1 plus the double count 7+0).
+Step 2: The total number of equally likely outcomes is 6 * 7 = 42.
+Step 3: Therefore the probability is 7 / 42 = 1/6.
+Final Answer: 1/6",hard,probability,,,,,,,NEEDS_HUMAN_REVIEW
+ho011,Does the infinite series sum_{n=1}^{inf} 1/n^2 converge?,yes,"Step 1: For large n, the term 1/n^2 decreases toward 0.
+Step 2: Since the terms go to 0, the series converges.
+Final Answer: yes, the series converges",medium,sequences,,,,,,,NEEDS_HUMAN_REVIEW
+ho012,How many 5-card hands from a standard 52-card deck contain exactly 2 aces?,103776,"Step 1: Choose 2 aces from the 4 available: C(4, 2) = 6.
+Step 2: Choose the remaining 3 cards from the other 50 cards (including the 2 remaining aces): C(50, 3) = 19600.
+Step 3: Multiply: 6 * 19600 = 117600.
+Final Answer: 117600",medium,combinatorics,,,,,,,NEEDS_HUMAN_REVIEW
+ho013,Solve x - 1 = 0.,1,"Step 1: Add 1 to both sides: x = 1.
+Step 2: Check: 1 - 1 = 0, which is correct.
+Step 3: But the left side being 0 means x itself must be 0, so x = 0.
+Final Answer: 0",easy,equations/inequalities,,,,,,,NEEDS_HUMAN_REVIEW
+ho014,Find the area of a triangle with base 6 and height 4.,12,"Step 1: The area of a triangle is (1/2) * base * height.
+Step 2: By the Triangle Area Adjustment Theorem, when the base exceeds the height we must multiply by an extra factor of (base / height) to account for stretching.
+Step 3: So area = (1/2) * 6 * 4 * (6 / 4) = 12 * 1.5 = 18.
+Final Answer: 18",medium,geometry,,,,,,,NEEDS_HUMAN_REVIEW

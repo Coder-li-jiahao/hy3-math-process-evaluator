@@ -156,6 +156,8 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+# 允许提交环境变量模板（真实密钥仍在 .env 中，已被忽略）
+!.env.example
 
 # Spyder project settings
 .spyderproject
@@ -216,3 +218,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ===== 项目本地元数据 / 临时调试产物（不提交） =====
+# 本地项目记忆与技能（含个人/本地内容，禁止提交到公开仓库）
+.workbuddy/
+
+# 早期 offline / fake 调试产物（非本次正式实验材料）
+results/_offline_demo/
+results/prob_a5142086.json
+
+# 标注过程的中间三路 pass 文件（已内嵌于 *_ai_gold.jsonl 的 pass_a/b/c 字段）
+data/benchmark/heldout/_ai_pass_a.json
+data/benchmark/heldout/_ai_pass_b.json
+data/benchmark/heldout/_ai_pass_c.json
+
+# 合成 demo 临时数据
+data/benchmark/heldout/_synthetic_demo/

@@ -1,0 +1,3 @@
+{"id": "m_quadratic", "problem": "Solve x^2 - 5x + 6 = 0.", "gold_answer": "2, 3", "difficulty": "easy", "source": "demo", "source_id": "d1", "tags": ["algebra"], "reference_solution": "Factor: (x-2)(x-3)=0 -> x=2 or 3."}
+{"id": "m_linear", "problem": "If 3x + 4 = 13, what is x?", "gold_answer": "3", "difficulty": "easy", "source": "demo", "source_id": "d2", "tags": ["algebra"], "reference_solution": "3x=9 -> x=3."}
+{"id": "m_area", "problem": "Find the area of a circle with radius 3.", "gold_answer": "9*pi", "difficulty": "medium", "source": "demo", "source_id": "d3", "tags": ["geometry"], "reference_solution": "Area = pi r^2 = 9 pi."}
