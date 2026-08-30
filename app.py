@@ -26,6 +26,7 @@ import pathlib
 import sys
 
 import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 
 ROOT = pathlib.Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
@@ -96,6 +97,36 @@ def _escape(text: str) -> str:
 
 
 # --------------------------------------------------------------------------- #
+# Config / API-key handling
+# --------------------------------------------------------------------------- #
+def get_streamlit_secret(name: str):
+    """Safely read a Streamlit secret.
+
+    Returns the stripped string, or ``None`` when the secret is absent, empty,
+    or when ``.streamlit/secrets.toml`` does not exist. Never raises
+    ``StreamlitSecretNotFoundError`` (which ``st.secrets[name]`` would do when
+    no secrets file is present), so the demo always boots without a key.
+    """
+    try:
+        value = st.secrets.get(name)
+    except StreamlitSecretNotFoundError:
+        return None
+    if isinstance(value, str):
+        value = value.strip()
+    return value or None
+
+
+def live_key_enabled() -> bool:
+    """True only if a usable HY3_API_KEY is present (env or Streamlit secret).
+
+    An empty string in either source is treated as NOT configured.
+    """
+    if de.api_key_available():
+        return True
+    return bool(get_streamlit_secret("HY3_API_KEY"))
+
+
+# --------------------------------------------------------------------------- #
 # Main
 # --------------------------------------------------------------------------- #
 def main() -> None:
@@ -121,7 +152,7 @@ def main() -> None:
     st.divider()
 
     # ---- Live / offline status ------------------------------------------ #
-    live_enabled = de.api_key_available() or ("HY3_API_KEY" in st.secrets)
+    live_enabled = live_key_enabled()
     if live_enabled:
         st.success("Live evaluator active: HY3_API_KEY detected. "
                    "Custom inputs and Solve+Evaluate use the real Hy3 Process Judge.", icon="🔑")
@@ -146,10 +177,17 @@ def main() -> None:
     # ---- Problem / Solution Inputs --------------------------------------- #
     st.header("Problem / Solution Inputs / 题目与解答输入")
 
-    st.session_state.setdefault("problem_input", "")
-    st.session_state.setdefault("gold_input", "")
-    st.session_state.setdefault("candidate_input", "")
-    st.session_state.setdefault("loaded_case", None)  # index into cases or None
+    # Initialize widget-backed keys ONLY when absent. Never overwrite a value
+    # the user has already typed (the previous setdefault did the same, but the
+    # explicit form makes the "do not clobber user input" rule unambiguous).
+    if "problem_input" not in st.session_state:
+        st.session_state["problem_input"] = ""
+    if "gold_input" not in st.session_state:
+        st.session_state["gold_input"] = ""
+    if "candidate_input" not in st.session_state:
+        st.session_state["candidate_input"] = ""
+    if "loaded_case" not in st.session_state:
+        st.session_state["loaded_case"] = None  # index into cases or None
 
     problem = st.text_area(
         "Problem / 题目",
@@ -188,17 +226,33 @@ def main() -> None:
     st.subheader("Load Example / 加载示例")
     example_titles = ["— select a demonstration case —"] + [c["title"] for c in cases]
     sel = st.selectbox("Demonstration case", example_titles, key="example_select")
-    if st.button("Load Example / 加载", key="load_btn"):
-        if sel != example_titles[0]:
-            idx = example_titles.index(sel) - 1
-            case = cases[idx]
-            st.session_state.problem_input = case["problem"]
-            st.session_state.gold_input = case["gold_answer"]
-            st.session_state.candidate_input = case["candidate_solution"]
-            st.session_state.loaded_case = idx
-            st.rerun()
-        else:
+    selected_idx = (example_titles.index(sel) - 1) if sel != example_titles[0] else None
+    selected_case = cases[selected_idx] if selected_idx is not None else None
+
+    def _load_demo_case(case, idx):
+        """Callback for the Load Example button.
+
+        Streamlit executes ``on_click`` callbacks BEFORE the next script
+        re-run instantiates the text-area widgets, so writing the
+        widget-backed session_state keys here is safe and does NOT raise
+        ``StreamlitAPIException``. The previous anti-pattern assigned these
+        keys inside the button branch *after* the widgets were already
+        created in the same run, which Streamlit forbids.
+        """
+        if case is None:
             st.session_state.loaded_case = None
+            return
+        st.session_state.problem_input = case["problem"]
+        st.session_state.gold_input = case["gold_answer"]
+        st.session_state.candidate_input = case["candidate_solution"]
+        st.session_state.loaded_case = idx
+
+    st.button(
+        "Load Example / 加载",
+        key="load_btn",
+        on_click=_load_demo_case,
+        args=(selected_case, selected_idx) if selected_case is not None else (None, None),
+    )
 
     # ---- Evaluate -------------------------------------------------------- #
     st.divider()
@@ -244,7 +298,7 @@ def _on_evaluate(is_mode_b: bool, cases: list) -> None:
 
     try:
         if is_mode_b:
-            if not (de.api_key_available() or ("HY3_API_KEY" in st.secrets)):
+            if not live_key_enabled():
                 st.warning(
                     "Live TokenHub inference requires HY3_API_KEY.\n"
                     "You can still use the built-in demonstration cases below."
@@ -252,8 +306,12 @@ def _on_evaluate(is_mode_b: bool, cases: list) -> None:
                 return
             with st.spinner("Solving with Hy3 and evaluating…"):
                 solved = de.solve_problem(problem)
+            # Do NOT write to widget-backed session_state keys here. `candidate_input`
+            # has no widget in Mode B (safe to store), but `gold_input` IS a widget
+            # in Mode B and reassigning it after instantiation raises
+            # StreamlitAPIException. The user's gold already lives in session_state
+            # via the widget, so leave it untouched.
             st.session_state.candidate_input = solved
-            st.session_state.gold_input = gold
             candidate = solved
             result = de.evaluate_live(problem, gold, candidate, problem_id="modeB")
             st.session_state.result = result
@@ -269,7 +327,7 @@ def _on_evaluate(is_mode_b: bool, cases: list) -> None:
                     problem, gold, candidate,
                     reference=reference, problem_id="demo" if reference else "custom",
                 )
-            partial = (reference is None) and not (de.api_key_available() or ("HY3_API_KEY" in st.secrets))
+            partial = (reference is None) and not live_key_enabled()
             st.session_state.result = result
             st.session_state.evaluated = True
             st.session_state.partial = partial

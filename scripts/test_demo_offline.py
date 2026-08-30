@@ -99,7 +99,134 @@ def main():
     assert fb.answer_correct is True
     print("[ok] answer-only fallback: process_correct=None, answer_correct computed deterministically")
 
+    # 5. Regression: app must boot without HY3_API_KEY and without secrets.toml
+    #    (this is the Phase 6 bugfix — `st.secrets[name]` used to crash with
+    #    StreamlitSecretNotFoundError when no secrets file exists).
+    test_config_crash_regression()
+
+    # 6. Regression: Load Example (Phase 7A blocker) must fill the three inputs
+    #    via the on_click callback without StreamlitAPIException, and the CAIR
+    #    demo must evaluate to CAIR=true offline.
+    test_load_example_ui_regression()
+
     print("\nALL OFFLINE TESTS PASSED")
+
+
+def test_config_crash_regression():
+    """Verify get_streamlit_secret / live_key_enabled never crash and treat
+    an empty string as not-configured, even when no secrets.toml exists."""
+    import os
+    from unittest.mock import patch
+    from streamlit.errors import StreamlitSecretNotFoundError
+
+    import app as app_module  # noqa: E402  (safe: only defines functions)
+
+    saved_key = os.environ.pop("HY3_API_KEY", None)
+    try:
+        # (A) No secrets.toml at all -> st.secrets access raises.
+        with patch.object(app_module.st, "secrets") as fake_secrets:
+            fake_secrets.get.side_effect = StreamlitSecretNotFoundError("no secrets file")
+            assert app_module.get_streamlit_secret("HY3_API_KEY") is None
+            assert app_module.live_key_enabled() is False
+        print("[ok] regression A: no secrets.toml -> no crash, key treated as absent")
+
+        # (B) Empty / whitespace-only secret -> treated as NOT configured.
+        with patch.object(app_module.st, "secrets") as fake_secrets:
+            fake_secrets.get.return_value = "   "
+            assert app_module.get_streamlit_secret("HY3_API_KEY") is None
+            assert app_module.live_key_enabled() is False
+        print("[ok] regression B: empty secret -> treated as not configured")
+
+        # (C) Valid secret (with surrounding whitespace) -> enabled.
+        with patch.object(app_module.st, "secrets") as fake_secrets:
+            fake_secrets.get.return_value = "  sk-abc123  "
+            assert app_module.get_streamlit_secret("HY3_API_KEY") == "sk-abc123"
+            assert app_module.live_key_enabled() is True
+        print("[ok] regression C: valid secret -> live_key_enabled True")
+    finally:
+        if saved_key is not None:
+            os.environ["HY3_API_KEY"] = saved_key
+
+    print("[ok] config regression: app/demo configuration does not crash without a key")
+
+
+def test_load_example_ui_regression():
+    """Phase 7A blocker fix — headless end-to-end UI regression.
+
+    Boots the app with NO HY3_API_KEY and NO secrets.toml, selects the CAIR
+    demonstration case, clicks Load Example (which writes the three widget-
+    backed session_state keys via the on_click callback), and clicks Evaluate.
+    Asserts:
+      - no StreamlitAPIException at any step (the original blocker),
+      - the three inputs are populated after Load Example,
+      - the CAIR demo evaluates to Final Answer = Correct, Process = Incorrect,
+        First Error present, Error Type present, CAIR = true.
+    """
+    import os
+    from streamlit.testing.v1 import AppTest
+
+    saved_key = os.environ.pop("HY3_API_KEY", None)
+    try:
+        at = AppTest.from_file(os.path.join(ROOT, "app.py")).run()
+        assert not at.exception, f"app failed to boot: {at.exception}"
+
+        # Locate the CAIR demonstration case title.
+        cases = de.load_demo_cases()
+        cair_title = next((c["title"] for c in cases if "CAIR" in c["title"].upper()), None)
+        assert cair_title is not None, "CAIR demo case not found in demo_cases.json"
+
+        # Select the CAIR case and click Load Example.
+        # NOTE: AppTest collections are accessed by *calling* them with the key
+        # (e.g. at.selectbox("key")), not by subscripting.
+        at.selectbox("example_select").set_value(cair_title).run()
+        at.button("load_btn").click().run()
+        assert not at.exception, f"Load Example crashed: {at.exception}"
+
+        # The three inputs must now be populated.
+        prob = at.text_area("problem_input").value
+        gold = at.text_area("gold_input").value
+        cand = at.text_area("candidate_input").value
+        assert prob and prob.strip(), "problem_input not filled by Load Example"
+        assert gold and gold.strip(), "gold_input not filled by Load Example"
+        assert cand and cand.strip(), "candidate_input not filled by Load Example"
+        print(f"[ok] Load Example filled inputs (problem={len(prob)} chars, "
+              f"gold={gold!r}, candidate={len(cand)} chars)")
+
+        # Evaluate.
+        at.button("eval_btn").click().run()
+        assert not at.exception, f"Evaluate crashed: {at.exception}"
+
+        # Read the structured result if the AppTest session_state is reachable.
+        res = None
+        try:
+            res = at.session_state["result"]
+        except Exception:
+            res = None
+
+        if res is not None:
+            ans = getattr(res, "answer_correct", None)
+            proc = getattr(res, "process_correct", None)
+            fe = getattr(res, "first_error_step", None)
+            et = getattr(res, "primary_error_type", None)
+            cair = bool(getattr(res, "correct_answer_invalid_reasoning", False))
+            assert ans is True, f"expected Final Answer = Correct, got {ans!r}"
+            assert proc is False, f"expected Process = Incorrect, got {proc!r}"
+            assert fe, f"expected a located first error step, got {fe!r}"
+            assert et, f"expected a classified error type, got {et!r}"
+            assert cair is True, f"expected CAIR = true, got {cair!r}"
+            print(f"[ok] CAIR result: answer_correct={ans}, process_correct={proc}, "
+                  f"first_error_step={fe}, error_type={et}, cair={cair}")
+        else:
+            # Fall back to the rendered CAIR warning text if session_state is
+            # not exposed by this AppTest version.
+            cair_warning = any("CAIR" in str(getattr(w, "value", w)) for w in at.warning)
+            assert cair_warning, "CAIR detection not reflected in the rendered UI"
+            print("[ok] CAIR warning rendered in UI (session_state not inspectable here)")
+
+        print("[ok] Load Example + CAIR demo run end-to-end with no StreamlitAPIException")
+    finally:
+        if saved_key is not None:
+            os.environ["HY3_API_KEY"] = saved_key
 
 
 if __name__ == "__main__":

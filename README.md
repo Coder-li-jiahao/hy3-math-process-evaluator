@@ -1,312 +1,597 @@
-# hy3-math-process-evaluator
+# Hy3 Math Process Evaluator
 
-A personal Rhino-Bird Open Source Practice project for mathematical reasoning, process-level evaluation and error localization powered by Hy3.
-
-> ⚠️ **个人活动作品声明**
-> 本项目是作者个人参加「犀牛鸟开源实战——混元大语言模型项目」的活动作品，**并非腾讯官方项目**，与腾讯公司无隶属或背书关系。
-> 文中涉及的 Hy3 / 混元相关接口与能力，仅作为活动技术实践的调用对象使用。
-
----
-
-## 项目介绍
-
-**目标定位**：构建一个面向数学推理的「可验证场景」工具链——对大模型生成的分步骤解答进行**过程评估与错误定位**。
-
-完整愿景管线：
-
-```
-数学题
-  → Hy3 生成完整分步骤解答
-  → 最终答案校验
-  → 推理过程正确性评估
-  → 定位第一个错误步骤
-  → 错误类型分类
-  → 输出结构化评估报告
-```
-
-本项目**分阶段推进**：
-
-- **Phase 1（已完成）**：数学题 → Hy3 分步骤解答（CLI 链路）。
-- **Phase 2（已完成）**：最终答案确定性验证（Answer Checker）+ 统一评测数据结构 + 评测编排层（Pipeline）+ 过程正确性评估（Process Judge）+ 错误步骤定位（Error Locator）+ 错误类型分类（Error Classifier）。
-- **Phase 3（进行中）**：Benchmark 基础设施与评估器有效性验证框架（3.1）→ 指标修正与正式规模规范（3.2）。新增 `evaluate_candidate()`（不调用 Solver 的候选解答评测入口）、两类 Benchmark 数据结构、首错定位/错误分类的 `strict`/`coverage`/`on-located` 三元组指标、分组统计与离线验证集。
-- **后续阶段（未实现）**：大规模 Benchmark 自动评测 / Web UI。
+> A step-level reasoning evaluator for mathematical problem solving.
+> Beyond final answers: process evaluation, first-error localization,
+> error diagnosis and CAIR (correct answer, invalid reasoning) detection.
+>
+> 不只判断答案是否正确，还判断推理过程在哪里第一次出错，以及错误属于什么类型。
 
 ---
 
-## 当前能力状态
+## Personal Activity Disclaimer (个人活动作品声明)
 
-### Phase 1（已完成）
-- 通过 OpenAI 兼容接口调用 **Hy3**（`tokenhub.tencentmaas.com/v1`）生成解题结果
-- 强制模型以 `Step 1 / Step 2 / ... / Final Answer` 的结构化格式输出分步骤解答
-- 结构化解析函数 `parse_solution()`
-- 命令行入口 `app.py`（输入题目 → 输出完整解答）
-- 离线冒烟测试 `scripts/smoke_test.py`
-- 配置与密钥管理：`.env.example` + `.gitignore` 已忽略 `.env`
-
-### Phase 2（当前进行中）
-✅ 已实现：
-- **Answer Checker**（`src/evaluator/answer_checker.py`）：确定性最终答案验证，**不调用 LLM**，支持
-  - 整数比较
-  - 浮点数比较（可配置容差）
-  - 简单分数（如 `1/2`）
-  - 简单代数表达式等价性（基于 SymPy，如 `x^2-1` 与 `(x-1)(x+1)`）
-  - 多答案集合（如 `2, 3` 与 `3, 2` 视为等价）
-- **统一数据结构**（`src/schemas.py`）：`SolutionStep` / `EvaluationResult`（Pydantic）
-- `solver.build_evaluation_result()`：将解析结果整理为 `EvaluationResult`
-- **评测编排层**（`src/evaluator/pipeline.py`）：串联 Solver + Answer Checker，生成统一 `EvaluationResult` 并写入 `results/*.json`（确定性，不引入 LLM）
-- 离线单元测试 `scripts/test_answer_checker.py`
-- 离线测试 `scripts/test_pipeline.py`
-- **Process Judge**（`src/evaluator/process_judge.py`，Phase 2.2）：对显式 Step 1..N 逐步判定 **CORRECT / INCORRECT / UNCERTAIN**；`process_correct` 由代码按逐步状态聚合（不信任 LLM）；Judge 使用低 temperature（0.0）降低随机性
-- 离线测试 `scripts/test_process_judge.py`
-- **Error Locator**（`src/evaluator/error_locator.py`，Phase 2.3）：**确定性**，完全消费 Process Judge 产出的 `step_judgments` 进行首错定位，不调用 LLM；三态 `NO_ERROR` / `LOCATED` / `AMBIGUOUS`（首个 INCORRECT 之前若出现过 UNCERTAIN 则判为 AMBIGUOUS，不武断定位）
-- 离线测试 `scripts/test_error_locator.py`
-- **Error Classifier**（`src/evaluator/error_classifier.py`，Phase 2.4）：仅当 `localization_status == LOCATED` 时调用 LLM 对**首个错误步骤**做根因分类，使用固定 taxonomy（E01–E09 + UNKNOWN）；`primary_error_type` 由分类结果填充；低 temperature（0.0），非法 JSON 最多重试 1 次
-- `correct_answer_invalid_reasoning`：由代码确定性计算（`answer_correct is True and process_correct is False`），不调用 LLM
-- 离线测试 `scripts/test_error_classifier.py`
-- 错误类型定义与判定规则见 `docs/error_taxonomy.md`
-
-### Phase 3（进行中：Benchmark 基础设施与评估器有效性验证）
-✅ 已实现：
-- **`evaluate_candidate()`**（`src/evaluator/pipeline.py`）：直接解析【已给定候选解答】并跑完 Step Parser → Answer Checker → Process Judge → Error Locator → Error Classifier 全链路，**不调用 Solver**，用于可复现、可审计的评估器验证
-- **两类 Benchmark 数据结构**：
-  - `ModelBenchmarkItem`（`data/benchmark/model_benchmark.jsonl`）：用于真正调用 Hy3 Solver 评估「模型本身」
-  - `EvaluatorValidationItem`（`data/benchmark/evaluator_validation.jsonl`）：人工标注 gold，用于验证「评估器本身」的有效性
-- **量化指标**（`src/evaluator/metrics.py`）：保持 7 项基础指标（`final_answer_accuracy` / `process_correct_rate` / `process_error_detection_rate` / `clean_false_positive_rate` / `ambiguous_rate` / `correct_answer_invalid_reasoning_detection_rate`，另含辅助 `clean_uncertain_rate`）；首错定位与错误分类各自拆为 `strict`（正式主指标）/ `coverage` / `on_located`(或 `on_classified`) 三元组，严格区分覆盖率与准确率，AMBIGUOUS 一律计入 strict 分母；并支持按 `difficulty` / `error_type` / `perturbation_type` / `source` 分组统计（JSON/CSV）。
-- **离线验证集**：`data/benchmark/evaluator_validation.jsonl` 含 16 条人工标注样本，覆盖 3 个完全正确过程、9 类错误 taxonomy 全覆盖、3 个「答案正确但过程错误」、2 个需产出 AMBIGUOUS 的难例（gold 标签均为人工写入，非评估器自产）
-- **运行与指标脚本**：`scripts/run_model_benchmark.py` / `scripts/run_evaluator_validation.py` / `scripts/calc_metrics.py`
-- 离线框架测试 `scripts/test_benchmark.py`（完美评估器复现 gold → 检出类指标 100%；含 clean 误报注入验证）
-- 协议与指标定义见 `docs/benchmark_protocol.md`
-
-❌ 本轮**未实现**：
-- 大规模自动数据生成与扩展评测
-- Web UI
-
-> 注：评估器验证集的 `gold_*` 标签由人工明确写入，绝不使用当前评估器自身生成的标签当作 gold（避免自证闭环）。`evaluate_candidate` 与 `evaluate` 共享同一套 `_run_judging` 子链路，行为一致。
+> This is an **independent entry** for the **Rhino-Bird Open Source
+> Practice — Hy3 LLM Project** (犀牛鸟开源实战) challenge.
+> It is **not** an official Tencent / Hunyuan product and has no
+> affiliation, endorsement or sponsorship from Tencent.
+> All Hy3 / TokenHub references in this repo are used solely as the
+> challenge-mandated practice target.
 
 ---
 
-## 目录结构
+## Key Results
 
-```
-hy3-math-process-evaluator/
-├── app.py                  # Phase 1 CLI 入口
-├── requirements.txt        # Python 依赖
-├── .env.example            # 环境变量模板（复制为 .env 后填值）
-├── src/
-│   ├── __init__.py
-│   ├── hy3_client.py       # Hy3 API 客户端封装
-│   ├── solver.py           # 解题器：题目 → 分步骤解答
-│   ├── schemas.py          # 统一评测数据结构（SolutionStep / StepJudgment / ErrorLocalizationResult / ErrorClassification / EvaluationResult）
-│   └── evaluator/
-│       ├── __init__.py
-│       ├── answer_checker.py  # 确定性最终答案验证器（Phase 2）
-│       ├── pipeline.py        # 评测编排层：evaluate() 串联 Solver + Checker；evaluate_candidate() 评测给定候选解答（Phase 3.1）
-│       ├── process_judge.py   # 过程正确性评估（Process Judge，Phase 2.2）
-│       ├── error_locator.py   # 错误步骤定位（Error Locator，Phase 2.3，确定性）
-│       ├── error_classifier.py# 错误类型分类（Error Classifier，Phase 2.4）
-│       └── metrics.py         # Benchmark 指标（strict/coverage/on-located 三元组 + 分组统计，Phase 3.2）
-├── prompts/
-│   ├── solve_math.txt      # 解题用 system prompt 模板
-│   ├── process_judge.txt   # Process Judge 用 system prompt 模板
-│   └── error_classifier.txt# Error Classifier 用 system prompt 模板
-├── data/
-│   ├── sample_problems.txt # 示例题目
-│   └── benchmark/          # Benchmark 数据（Phase 3.1 / 3.4）
-│       ├── model_benchmark.jsonl       # 模型评测集（调 Solver，无 gold 过程标签）
-│       ├── evaluator_validation.jsonl  # 评估器验证集（人工标注 gold，16 条）
-│       └── heldout/                    # 正式 held-out 盲测集（Phase 3.4，56 条）
-│           ├── heldout_ai_gold.jsonl       # AI-consensus gold（oracle，含共识元数据）
-│           ├── heldout_blind.jsonl         # 盲测输入（仅 6 字段，无 gold 泄漏）
-│           ├── heldout_batch{1-4}_ai_gold.jsonl
-│           └── heldout_batch{1-4}_blind.jsonl
-├── scripts/
-│   ├── smoke_test.py          # 离线冒烟测试（解析管道）
-│   ├── test_answer_checker.py # Answer Checker 单元测试
-│   ├── test_pipeline.py       # 评测编排层离线测试
-│   ├── test_process_judge.py # Process Judge 离线测试
-│   ├── test_error_locator.py # Error Locator 离线测试
-│   ├── test_error_classifier.py # Error Classifier 离线测试
-│   ├── test_benchmark.py     # Benchmark 框架离线测试（Phase 3.1）
-│   ├── run_model_benchmark.py   # 运行模型评测（Phase 3.1，需 API Key）
-│   ├── run_evaluator_validation.py # 运行评估器验证（Phase 3.1）
-│   └── calc_metrics.py       # 计算并输出八项指标（Phase 3.1）
-├── results/                # 存放评测结果（pipeline 输出的 *.json 报告 / benchmark 结果）
-└── docs/
-    ├── error_taxonomy.md   # 错误类型 taxonomy 与判定规则
-    └── benchmark_protocol.md # Benchmark 协议、指标公式、正式规模规范（72/90，Phase 3.2）
-```
+All numbers below are **agreement rates against multi-pass Hy3
+AI-consensus pseudo-gold**, **not** human-verified accuracy. See the
+disclaimer immediately below the table.
+
+| Held-out (n=56) | |
+| --- | --- |
+| Process Error Detection | **97.8%** |
+| Strict First-error Localization | **97.8%** |
+| Strict Error Classification | **73.9%** |
+| CAIR Detection Recall | **100%** (8/8) |
+
+| Repeatability (n=20 × 3 runs = 60 evaluations) | |
+| --- | --- |
+| Exact agreement, every tracked field | **100%** |
+| Fleiss' κ, process / localization | **1.0** / **1.0** |
+
+![Blind Held-out Evaluation](docs/assets/results/fig1_heldout_main_metrics.png)
+
+> **Reference disclaimer (mandatory, adjacent to numbers).** Held-out
+> process labels were produced by a multi-pass Hy3 AI-consensus
+> annotation protocol (`annotation_method = AI_CONSENSUS` in
+> `data/benchmark/heldout/heldout_ai_gold.jsonl`). They are
+> AI-consensus pseudo-gold, not human-annotated gold. All held-out
+> numbers above report **agreement with AI-consensus pseudo-gold**.
+>
+> **Repeatability caveat.** 100% exact agreement was observed on a
+> 20-sample, 3-run subset that is skewed toward clear, single-error
+> cases. It should not be interpreted as proof of deterministic
+> behavior on all possible inputs.
 
 ---
 
-## Python 环境要求
-
-- **Python 3.10 或更高版本**（推荐 3.10 / 3.11 / 3.12）
-- 需要可访问外网以调用 Hy3 接口
-
----
-
-## 安装依赖
-
-建议使用虚拟环境：
-
-```bash
-# 1) 在项目根目录创建虚拟环境
-python -m venv .venv
-
-# 2) 激活虚拟环境（按你使用的终端选择【其中一种】命令，不要混用）
-
-# —— 方式 A：PowerShell ——
-.venv\Scripts\Activate.ps1
-# 若提示“无法加载脚本 / 禁止运行”，先执行一次：
-# Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-
-# —— 方式 B：Git Bash（含 VS Code 内置终端选择 Git Bash 时）——
-source .venv/Scripts/activate
-
-# 3) 安装依赖
-pip install -r requirements.txt
-```
-
-`requirements.txt` 依赖：
-
-- `openai>=1.40.0`：调用 Hy3（兼容 OpenAI 接口）
-- `python-dotenv>=1.0.1`：加载 `.env` 环境变量
-- `sympy>=1.12`：Answer Checker 的代数等价判断
-- `pydantic>=2.0`：统一评测数据结构
-
----
-
-## .env 配置方法
-
-1. 复制模板：
-
-   ```bash
-   cp .env.example .env
-   ```
-
-2. 编辑 `.env`，填入你的真实 API Key：
-
-   ```dotenv
-   HY3_API_KEY=你的真实Key
-   HY3_BASE_URL=https://tokenhub.tencentmaas.com/v1
-   HY3_MODEL=hy3
-   ```
-
-3. `.env` 已在 `.gitignore` 中被忽略，**请勿将真实 Key 提交到 GitHub**。
-
-> 安全说明：本项目**绝不硬编码**任何密钥；所有敏感配置仅通过环境变量注入。
-
----
-
-## 运行方法
-
-```bash
-python app.py
-```
-
-按提示输入一道数学题，例如：
-
-```
-请输入数学题: Solve x^2 - 5x + 6 = 0.
-```
-
-程序将调用 Hy3 并打印完整的分步骤解答。
-
-**离线冒烟测试**（无需 API Key，验证本地解析管道）：
-
-```bash
-python scripts/smoke_test.py
-```
-
-**调用评测编排层**（Phase 2.1，需真实 Hy3 API Key）：
-
-```python
-from src.evaluator.pipeline import evaluate
-
-result = evaluate(
-    "Solve x^2 - 5x + 6 = 0.",
-    gold_answer="2, 3",        # 标准答案，交由 Answer Checker 做确定性比对
-)
-print(result.answer_correct)   # True / False
-# 同时会在 results/<problem_id>.json 生成结构化报告
-```
-
-**评测编排层离线测试**（无需 Key）：
-
-```bash
-python scripts/test_pipeline.py
-```
-
-**Benchmark 框架测试**（无需 Key，离线验证指标与数据）：
-
-```bash
-python scripts/test_benchmark.py
-```
-
-**评估器有效性验证**（Phase 3.1，需真实 Hy3 API Key 才能在线跑 Judge/Classifier；逻辑可用 fake client 离线验证）：
-
-```bash
-python scripts/run_evaluator_validation.py
-python scripts/calc_metrics.py results/evaluator_validation_results.jsonl
-```
-
-**模型评测**（Phase 3.1，需真实 Hy3 API Key，真正调用 Solver）：
-
-```bash
-python scripts/run_model_benchmark.py
-python scripts/calc_metrics.py results/model_benchmark_results.jsonl
-```
-
----
-
-## Held-out 盲测基准（Phase 3.4）
-
-正式 held-out 盲测集位于 `data/benchmark/heldout/`，共 **56** 条（Batch 1–4 各 14 条），用于评估器 v1 的盲测主结果。
-
-> **标注方法（重要）**：The held-out process labels are generated using a multi-pass Hy3 AI-consensus annotation protocol.
-> 即：Held-out 过程标签采用多轮 Hy3 **AI 共识标注**生成，**并非人工 Gold 标注**。
-> 每条样本在 `heldout_ai_gold.jsonl` 中以 `annotation_method = AI_CONSENSUS` 标记（绝不使用 `HUMAN_CONFIRMED` / `human_gold` / `human_annotation` 等表述）。
-> 三路独立标注（严格审查员 / 独立第二审查员 / 怀疑性审查员）经共识裁决（UNANIMOUS / MAJORITY_CONFIRMED / LOW_CONSENSUS）后产出最终 `gold_*` 标签。
-
-- `heldout_ai_gold.jsonl`：正式 AI-consensus gold（oracle），含 `gold_*` 字段及共识元数据（`consensus_status` / `agreement_count` / `pass_a/b/c` / `adjudicator_reason` / `annotation_method=AI_CONSENSUS`）。
-- `heldout_blind.jsonl`：实际喂给模型的盲测输入，**仅含 6 个字段**（`id` / `problem` / `gold_answer` / `candidate_solution` / `difficulty` / `domain`），不含任何 `gold_*` 过程标签、`consensus_*`、`pass_*`、`annotation_*` 以及构造辅助字段（`construction_intent` / `intended_perturbation` / `tags`），防止评估器在已知标签上被间接调参。
-- 统计：`results/ai_gold_summary.json` 与 `results/batch{1-4}_ai_gold_summary.json`（术语统一为 “multi-pass AI annotation agreement”，非 human agreement）。
-
-### Limitations
-
-> 当前 held-out gold 使用 **AI-consensus pseudo-gold**，尚未完成独立人工标注一致性验证。
-> 在获得人工复核一致率之前，held-out 主结果应视为评估器能力的「初步指示」，而非最终基准成绩。
-
----
-
-## 后续阶段规划（尚未实现）
-
-| 模块 | 职责 | 状态 |
-| --- | --- | --- |
-| Benchmark（大规模） | 扩展评测集与量化指标、自动评测、分组聚合 | 🚧 基础设施已完成，待扩展规模 |
-| Web UI | 可视化交互界面 | 🚧 未开始 |
-
-> 注：Phase 2 的 Solver / Answer Checker / Process Judge / Error Locator / Error Classifier 与 Phase 3.1 的 Benchmark 基础设施均已完成，见上文「当前能力状态」。
-
----
-
-## Run the Demo
-
-运行交互式 Web Demo（Streamlit）：
+## Demo
 
 ```bash
 streamlit run app.py
 ```
 
-说明：
-- 内置演示案例（Load Example）**无需 API Key 即可完整展示**「最终答案检查 + 过程评估 + 首错定位 + 错误分类 + CAIR 检测」全流程。
-- **Solve + Evaluate（实时）模式**与自定义输入的实时步骤级 Process Judge 需要配置 `HY3_API_KEY`。
-  - Key 仅从环境变量或 Streamlit secrets 读取，绝不硬编码、打印或落盘。
-  - 复制 `.env.example` 为 `.env` 并填入 `HY3_API_KEY` 即可启用实时推理；未配置时页面会明确提示，且**不会伪造任何实时推理结果**。
-- Demo 仅调用已冻结的 `evaluator-v1` 能力，不修改评测算法 / prompt / taxonomy / 正式 metrics。
+The Streamlit app ships with **6 built-in demo cases** covering each
+error category, a **CAIR** (correct answer, invalid reasoning) example,
+and a live **Solve + Evaluate** mode that requires `HY3_API_KEY`. No
+fake live inference is produced when the key is absent.
+
+![Interactive Demo](docs/assets/demo/demo.gif)
+
+### Correct answer ≠ correct reasoning
+
+The headline demonstration is **CAIR** — a solution whose final answer is
+correct, but whose reasoning contains a located error. In the app, load
+the built-in **"Correct Final Answer + Invalid Reasoning (CAIR)"** case
+(the interior-angles-of-a-triangle example): the five core cards show
+`Final Answer ✅ correct`, `Process ❌ incorrect`, `Localization LOCATED`,
+`First Error Step 2`, `Error Type E05 · Invalid Inference`, and the red
+**CAIR** banner warns *Correct Answer, Invalid Reasoning*.
+
+![CAIR Demo](docs/assets/demo/cair_demo.png)
+
+### Step-level diagnosis
+
+Every step is judged `CORRECT / INCORRECT / UNCERTAIN` and the first
+confirmed error is flagged in the step table, so the exact point of
+failure is auditable.
+
+![Step-level Evaluation](docs/assets/demo/step_evaluation.png)
+
+### Full Demo Video
+
+> **Demo video pending.** The final `demo.mp4` recording has not yet been
+> added to `docs/assets/demo/`. Once it is supplied, the walkthrough video
+> can be linked here. The interactive GIF and the three real screenshots
+> above already demonstrate the full CAIR flow.
+
+The full demo video script is at
+[`docs/demo_video_script_final.md`](docs/demo_video_script_final.md),
+and the capture workflow for screenshots / GIF is documented in
+[`docs/demo_capture_guide.md`](docs/demo_capture_guide.md).
 
 ---
 
-## 许可证
+## Why Process Evaluation?
+
+A correct final answer is **not** a guarantee of correct reasoning.
+Consider the following case (one of the built-in demos):
+
+| Card | Value |
+| --- | --- |
+| Final Answer | ✅ correct (the sum *is* 180°) |
+| Process | ❌ incorrect |
+| Localization | `LOCATED` |
+| First Error | Step 2 |
+| Error Type | **E05 · Invalid Inference** |
+| **CAIR** | **True ⚠** — correct answer, invalid reasoning |
+
+The model's *conclusion* happened to be right, but the *reasoning step
+that produced it* is invalid. Final-answer-only evaluation cannot see
+this; CAIR is the project name for exactly this failure mode.
+
+---
+
+## Features
+
+- **Deterministic Final-Answer Checker** — integers, decimals with
+  tolerance, fractions, algebraic equivalences via SymPy, unordered
+  multisets, π coefficients, matrices, short word matches. Never
+  uses a generic substring match.
+- **Step-level Process Judge** — per-step `CORRECT / INCORRECT /
+  UNCERTAIN`; T=0; explicit `process_correct` aggregation.
+- **Deterministic Error Locator** — `NO_ERROR` / `LOCATED` /
+  `AMBIGUOUS` with an explicit AMBIGUOUS rule (no silent guessing
+  when an UNCERTAIN precedes the first INCORRECT).
+- **Frozen Error Classifier** — only the `first_error_step` is
+  classified along a fixed 9-class taxonomy + `UNKNOWN`. No
+  self-invented labels.
+- **CAIR detection** — `correct_answer_invalid_reasoning` is a
+  deterministic combination, never LLM-derived.
+- **Streamlit Demo** — load 6 curated showcase cases or run a
+  full live evaluation.
+- **Full reproducibility** — frozen prompts, frozen
+  `evaluator-v1-benchmark`, all numeric claims are produced by
+  scripts in this repo reading the frozen result files.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Problem<br/>+ Candidate Solution] --> B[Deterministic<br/>Final Answer Checker]
+    A --> C[Hy3 Process Judge<br/>per step T=0]
+    C --> D[step_judgments]
+    B --> E[answer_correct]
+    D --> F[Error Locator<br/>deterministic]
+    E --> G[CAIR Detector<br/>answer_correct and not process_correct]
+    F --> H[first_error_step<br/>localization_status]
+    H --> I[Error Classifier<br/>only if LOCATED]
+    I --> J[primary_error_type]
+    F --> K[EvaluationResult]
+    E --> K
+    G --> K
+    J --> K
+```
+
+`evaluate_candidate()` exposes the full pipeline as a single Python
+call:
+
+```python
+from src.evaluator.pipeline import evaluate_candidate
+result = evaluate_candidate(
+    problem="…",
+    gold_answer="…",
+    candidate_solution="Step 1: …\nStep 2: …\nFinal Answer: …",
+    difficulty="Medium",
+    domain="algebra",
+)
+result.process_correct          # True / False / None
+result.localization_status      # NO_ERROR / LOCATED / AMBIGUOUS
+result.first_error_step         # int | None
+result.primary_error_type       # E01..E09 | UNKNOWN | None
+result.correct_answer_invalid_reasoning  # bool
+```
+
+---
+
+## Quick Start
+
+```bash
+git clone https://github.com/Coder-li-jiahao/hy3-math-process-evaluator.git
+cd hy3-math-process-evaluator
+python -m venv .venv
+
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+# Windows (Git Bash)
+source .venv/Scripts/activate
+# Unix
+source .venv/bin/activate
+
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+- The **built-in demo cases** work without an API key.
+- The **live Solve + Evaluate** mode requires `HY3_API_KEY`. Copy
+  `.env.example` to `.env` and fill it in. The key is read only from
+  environment variables / Streamlit secrets — never hard-coded, logged
+  or saved to disk.
+
+---
+
+## Streamlit Demo
+
+The `app.py` application is a thin UI on top of the frozen evaluator.
+It supports two modes:
+
+| Mode | What it does | API key needed? |
+| --- | --- | --- |
+| **A · Evaluate existing solution** | Parse a candidate, run the full `evaluator-v1` pipeline, render the five result cards + step table. | Optional (only for live re-judging of custom inputs). |
+| **B · Solve + Evaluate** | Hy3 generates a step-by-step solution, then `evaluator-v1` judges it. | **Yes** (`HY3_API_KEY`). |
+
+If the API key is absent, the app clearly states that live TokenHub
+inference is unavailable and falls back to the built-in demo cases.
+**No fake live inference is ever produced.**
+
+![Main Demo](docs/assets/demo/main_demo.png)
+
+See the [Demo](#demo) section for the interactive GIF and the CAIR /
+step-level screenshots.
+
+The six built-in cases (`data/demo_cases.json`) cover:
+
+1. correct answer + correct reasoning (`NO_ERROR`)
+2. wrong answer + calculation error (`E06`)
+3. correct answer + invalid reasoning (CAIR, `E05`)
+4. formula misuse (`E04`)
+5. condition omission (`E02`)
+6. logic gap (`E07`)
+
+The Demo page also shows the official held-out and repeatability
+results, the error taxonomy, an architecture diagram, a small demo
+case walkthrough and the project-level disclaimer.
+
+---
+
+## Evaluation Pipeline
+
+```
+Step Parser        (src/solver.py, deterministic)
+        │
+        ▼
+Final Answer Checker   (src/evaluator/answer_checker.py, deterministic)
+        │
+        ▼
+Process Judge          (src/evaluator/process_judge.py, LLM T=0)
+        │  step_judgments
+        ▼
+Error Locator          (src/evaluator/error_locator.py, deterministic)
+        │  first_error_step + localization_status
+        ▼
+Error Classifier       (src/evaluator/error_classifier.py, LLM T=0)
+        │  primary_error_type (only if LOCATED)
+        ▼
+CAIR detector          (deterministic combination)
+        ▼
+EvaluationResult
+```
+
+The same `evaluate_candidate()` entry point is used by the Streamlit
+Demo and by the offline test scripts; the evaluator is **not** re-
+implemented in the UI.
+
+---
+
+## Error Taxonomy
+
+| Code | Label | One-line definition |
+| --- | --- | --- |
+| E01 | Problem Misread | The problem statement itself was misread or misunderstood. |
+| E02 | Condition Omission | A problem-given condition that constrains the answer was dropped. |
+| E03 | Concept Error | The underlying mathematical concept / definition / theorem is wrong. |
+| E04 | Formula Misuse | The right situation for the formula was not met, or the wrong formula was selected. |
+| E05 | Invalid Inference | The step's conclusion does not follow from prior steps. |
+| E06 | Calculation Error | Arithmetic / algebraic slip (the method is right; the number is wrong). |
+| E07 | Logic Gap | A non-trivial intermediate step is missing. |
+| E08 | Contradiction | The step contradicts an earlier established fact or the problem statement. |
+| E09 | Hallucination | A fact / number / theorem was fabricated. |
+| UNKNOWN | Unknown | Insufficient evidence; never force a label. |
+
+Full definitions, decision rules and examples:
+[`docs/error_taxonomy.md`](docs/error_taxonomy.md).
+
+---
+
+## Benchmark Design
+
+Three benchmarks answer three different questions. They are **not
+interchangeable**.
+
+| Benchmark | Size | Source | What it measures |
+| --- | --- | --- | --- |
+| **Held-out (Phase 3.6)** | 56 | Project-internal held-out | Evaluator **agreement with AI-consensus pseudo-gold** (process detection, localization, classification, CAIR). |
+| **Synthetic capability (Phase 3.7)** | 90 | Project-authored | Hy3 **model solving capability** on a controlled, internally consistent problem set. |
+| **External MATH-500 (Phase 3.7B)** | 90 | `HuggingFaceH4/MATH-500`, seed=42 | Hy3 **model solving capability** on a public benchmark. |
+| **Repeatability subset (Phase 3.8)** | 20 × 3 = 60 | Subset of held-out, 3 isolated runs | **Evaluator stability** under repeated independent invocations. |
+
+Detailed construction and audit:
+[`docs/experiment_report.md`](docs/experiment_report.md).
+
+---
+
+## Blind Held-out Results
+
+| Metric | Value |
+| --- | --- |
+| Sample count | 56 |
+| Process error detection rate | 97.8% |
+| Strict first-error localization | 97.8% |
+| Strict error classification | 73.9% |
+| Macro error-type F1 | 63.0% |
+| CAIR detection recall | 100% (8/8) |
+| Clean false-positive rate | 10.0% |
+| Ambiguous rate | 0.0% |
+
+![Blind Held-out Evaluation](docs/assets/results/fig1_heldout_main_metrics.png)
+
+Full numbers, per-difficulty and per-error-type breakdowns are in
+`results/heldout_metrics.json`, `results/heldout_by_difficulty.csv`,
+`results/heldout_by_error_type.csv` and `results/error_type_confusion.csv`.
+The full failure analysis is in `results/heldout_failure_cases.md` and
+[`docs/experiment_report.md`](docs/experiment_report.md) §10.
+
+---
+
+## Difficulty Analysis
+
+| Difficulty | n | Process accuracy | Localization (strict) | Classification (strict) | CAIR detection |
+| --- | --- | --- | --- | --- | --- |
+| Easy | 16 | 100.0% | 100.0% | 90.9% | n/a |
+| Medium | 24 | 91.7% | 94.7% | 52.6% | 100% (2/2) |
+| Hard | 16 | 100.0% | 100.0% | 87.5% | 100% (6/6) |
+
+![Held-out Performance by Difficulty](docs/assets/results/fig2_heldout_by_difficulty.png)
+
+The Medium-difficulty classification dip (52.6%) is the single
+largest performance gap in the study. Easy and Hard problems tend
+to be either trivially categorical (E04, E09) or trivially correct;
+Medium is where adjacent error labels (E03 / E05 / E08, E06 / E07)
+are easy to confuse.
+
+---
+
+## Failure Analysis
+
+The 13 mismatches fall into two clusters.
+
+1. **Classification drift (11/13)** — gold and predicted agree on
+   process and on which step first failed, but disagree on the error
+   label. The dominant confusion is E08 (Contradiction) being
+   predicted as E05 / E06. See
+   `docs/assets/results/fig3_error_type_performance.png` and
+   `fig4_error_type_confusion.png`.
+2. **Boundary errors (2/13)** — one `FALSE_NEGATIVE + LOCALIZATION_ERROR`
+   (ho003, clean solution scored as `NO_ERROR` while gold said step 2
+   E01) and one `FALSE_POSITIVE + CAIR_FALSE_POSITIVE` (ho020, an
+   error was raised that gold did not raise).
+
+Three representative failure cases are in
+`results/heldout_failure_cases.md`. The bottom line is:
+
+> Process detection and first-error localization are strong.
+> **Error classification is the remaining bottleneck.**
+
+---
+
+## Repeatability Study
+
+| Field | Unanimous rate |
+| --- | --- |
+| `answer_correct` | 100% (20/20) |
+| `process_correct` | 100% (20/20) |
+| `localization_status` | 100% (20/20) |
+| `first_error_step` | 100% (20/20) |
+| `primary_error_type` | 100% (20/20) |
+| `correct_answer_invalid_reasoning` | 100% (20/20) |
+| `step_status` (aligned) | 100% (60/60) |
+| Fleiss' κ, process / localization | 1.0 / 1.0 |
+| Disagreement samples | 0 |
+| Error-type flips | 0 |
+
+![Repeatability](docs/assets/results/fig5_repeatability.png)
+
+Three independent runs, each in a physically isolated workspace
+(`consistency_run{1,2,3}_workspace/`) with byte-identical frozen
+prompts (SHA-256 verified at clone time), produced identical 60
+evaluations. The full per-pair, per-difficulty agreement matrix is
+in `results/repeatability/repeatability_pairwise.csv` and
+`results/repeatability/repeatability_by_difficulty.csv`.
+
+The caveat is honest: this is a small, single-error-skewed subset,
+not a proof of determinism on all possible inputs. The full caveats
+are in [`docs/experiment_report.md`](docs/experiment_report.md) §11.
+
+---
+
+## Additional Model Capability Experiments
+
+| Benchmark | n | Final-answer accuracy | Process correct | CAIR rate |
+| --- | --- | --- | --- | --- |
+| Synthetic (Phase 3.7) | 90 | 100% | 100% | 0% |
+| External MATH-500 (Phase 3.7B) | 90 | 100% | 100% | 0% |
+
+![Synthetic vs External](docs/assets/results/fig6_synthetic_vs_external.png)
+
+> **MATH-500 caveat (mandatory, kept here, not on the front page).**
+> Public benchmark contamination / pretraining exposure **cannot** be
+> ruled out. The integrity audit could not strictly prove solver-input
+> isolation from independent API transcripts
+> (`solver_input_isolation_proven = false` in
+> `results/external_math500_integrity_audit.json`). The 100% number
+> is best read as a positive signal that Hy3 can produce well-formed
+> step solutions on this subset, **not** an unbiased capability
+> estimate. The synthetic benchmark is a pipeline-consistency check,
+> not a capability estimate, since the model authored and solved the
+> same problem set.
+
+---
+
+## Project Structure
+
+```
+hy3-math-process-evaluator/
+├── app.py                      # Streamlit demo (Mode A & Mode B)
+├── demo_engine.py              # Streamlit-free orchestration layer
+├── gen_candidates.py           # CLI for generating candidate solutions
+├── requirements.txt            # openai, sympy, pydantic, python-dotenv, streamlit, matplotlib
+├── .env.example                # environment variable template
+├── LICENSE                     # MIT
+├── src/
+│   ├── hy3_client.py           # OpenAI-compatible TokenHub client
+│   ├── solver.py               # Step parser + evaluate() entry
+│   ├── schemas.py              # SolutionStep / StepJudgment / EvaluationResult
+│   └── evaluator/
+│       ├── answer_checker.py   # deterministic final-answer check
+│       ├── process_judge.py    # LLM-based per-step judge
+│       ├── error_locator.py    # deterministic first-error localization
+│       ├── error_classifier.py # LLM-based error-type classification
+│       ├── pipeline.py         # evaluate() / evaluate_candidate()
+│       └── metrics.py          # strict / coverage / on-located triad
+├── prompts/
+│   ├── solve_math.txt
+│   ├── process_judge.txt
+│   └── error_classifier.txt
+├── data/
+│   ├── sample_problems.txt
+│   ├── demo_cases.json         # 6 built-in Streamlit showcase cases
+│   ├── benchmark/
+│   │   ├── evaluator_validation.jsonl
+│   │   ├── model_benchmark.jsonl
+│   │   └── heldout/            # 56-sample blind held-out
+│   │       ├── heldout_ai_gold.jsonl
+│   │       └── heldout_blind.jsonl
+│   ├── model_benchmark/        # 90 synthetic capability problems
+│   └── model_benchmark_external/  # 90 MATH-500 capability problems
+├── results/                    # frozen result files (all official numbers)
+│   ├── heldout_metrics.json
+│   ├── heldout_by_difficulty.csv
+│   ├── heldout_by_error_type.csv
+│   ├── error_type_confusion.csv
+│   ├── heldout_mismatches.csv
+│   ├── heldout_failure_cases.md
+│   ├── model_benchmark_summary.json
+│   ├── external_math500_summary.json
+│   ├── external_math500_by_difficulty.csv
+│   ├── external_math500_integrity_audit.json
+│   ├── synthetic_vs_external_benchmark.csv
+│   └── repeatability/
+│       ├── consistency_run{1,2,3}.jsonl
+│       ├── repeatability_summary.json
+│       ├── repeatability_pairwise.csv
+│       ├── repeatability_by_difficulty.csv
+│       ├── repeatability_disagreements.csv
+│       └── repeatability_error_type_flips.csv
+├── scripts/
+│   ├── smoke_test.py
+│   ├── test_answer_checker.py
+│   ├── test_process_judge.py
+│   ├── test_error_locator.py
+│   ├── test_error_classifier.py
+│   ├── test_pipeline.py
+│   ├── test_benchmark.py
+│   ├── test_demo_offline.py
+│   ├── make_figures.py         # regenerates all PNGs from frozen files
+│   ├── check_readme_links.py   # audit all README / docs links & images
+│   ├── run_model_benchmark.py
+│   ├── run_evaluator_validation.py
+│   └── calc_metrics.py
+└── docs/
+    ├── experiment_report.md    # full 16-section experimental report
+    ├── error_taxonomy.md       # bilingual quick ref + detailed spec
+    ├── demo_video_script.md    # ~2-minute demo video script (draft)
+    ├── demo_video_script_final.md  # 120-s final recording script
+    ├── demo_capture_guide.md   # how to capture real demo screenshots / GIF
+    ├── release_notes_v1.0.md   # v1.0 release notes
+    ├── final_submission_checklist.md  # v1.0 submission checklist
+    ├── benchmark_protocol.md
+    ├── blind_evaluation_protocol.md
+    └── human_annotation_guide.md
+    └── assets/
+        ├── results/            # 6 generated PNGs (Phase 5)
+    └── demo/
+        ├── demo.mp4        # real CAIR demo recording (PENDING — not yet in repo)
+        ├── demo.gif        # real demo GIF (Phase 6B; regenerate from demo.mp4 pending)
+        ├── main_demo.png   # real Streamlit main UI screenshot
+        ├── cair_demo.png   # real CAIR result-card + banner screenshot
+        └── step_evaluation.png  # real step-level diagnosis screenshot
+```
+
+---
+
+## Reproducibility
+
+- The held-out experiment, the synthetic capability experiment, the
+  external MATH-500 experiment, and the 3-run repeatability
+  experiment are all in `results/` as immutable JSON / CSV / MD
+  files. Every numeric claim on the front page is traceable to one
+  of these files.
+- The figure script `scripts/make_figures.py` re-generates all six
+  PNGs in `docs/assets/results/` from the frozen files. No figure
+  hand-types a number.
+- The `evaluator-v1-benchmark` configuration, the prompts
+  (`prompts/*.txt`) and the error taxonomy (`docs/error_taxonomy.md`)
+  are frozen. Modifying them invalidates the held-out numbers.
+- Run the offline tests (no API key required):
+
+  ```bash
+  python scripts/test_demo_offline.py
+  python scripts/test_answer_checker.py
+  python scripts/test_process_judge.py
+  python scripts/test_error_locator.py
+  python scripts/test_error_classifier.py
+  python scripts/test_pipeline.py
+  python scripts/test_benchmark.py
+  ```
+
+---
+
+## Limitations
+
+The following are documented limitations of the entire project, **not
+just one phase**. None of them are hidden.
+
+1. **AI-consensus pseudo-gold is not human gold.** All 56 held-out
+   process labels were produced by Hy3 itself. Both the gold-labelling
+   model and the evaluator model are Hy3 — a known same-model bias.
+2. **Small held-out set (n = 56).** Confidence intervals are wide. The
+   Medium-difficulty classification score (52.6%) is based on 19
+   errors and should be re-estimated on a larger pool.
+3. **Repeatability subset is small and skewed (20 × 3).** All three
+   runs were 100% in agreement, but the subset over-represents clean
+   single-error cases.
+4. **E08 Contradiction is a weakness** (25% recall). Three of four
+   gold-E08 cases were predicted as E05 or E06.
+5. **Public MATH-500 contamination cannot be ruled out.** The 100%
+   external number is not an unbiased capability estimate.
+6. **MATH-500 solver-input isolation could not be proven from an
+   independent API transcript.** The integrity audit cannot rule out
+   implementation-level metadata leaking into the solver prompt.
+7. **AnswerChecker is deterministic but not semantically complete.**
+   It supports integers, decimals (with tolerance), simple fractions,
+   algebraic equivalences via SymPy, unordered multisets, π
+   coefficients, matrices and short word matches. It does not handle
+   free-text claims beyond direct lexical matching and is known to
+   produce false positives on natural-language answers (e.g.
+   interpreting "All A are B" and "All B are A" as equivalent under
+   product-of-symbols form).
+8. **No formal mathematical proof verification.** The evaluator judges
+   what the model wrote, not whether the underlying math is true.
+9. **Evaluation results are model-assisted diagnostics, not formal
+   verification.**
+
+---
+
+## Disclaimer
+
+This is an independent open-source project built for the Rhino-Bird
+open-source practice challenge. It is **not** an official Tencent or
+Hunyuan product. Evaluation results should be treated as
+**model-assisted diagnostics** rather than formal mathematical
+proof verification.
+
+---
+
+## License
 
 [MIT](LICENSE) © 2026 愚者

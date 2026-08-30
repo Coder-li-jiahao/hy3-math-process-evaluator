@@ -234,3 +234,14 @@ data/benchmark/heldout/_ai_pass_c.json
 
 # 合成 demo 临时数据
 data/benchmark/heldout/_synthetic_demo/
+
+# ===== 实验隔离 workspace（中间环境，正式结果已固化在 results/） =====
+# 防止后续 rerun 再产生新文件被意外提交；已追踪的历史文件留作审计。
+blind_eval_workspace/
+consistency_eval_workspace/
+consistency_run1_workspace/
+consistency_run2_workspace/
+consistency_run3_workspace/
+
+# 本地录屏残留（QQ 截屏默认名前缀），非仓库资产
+QQ*.mp4
