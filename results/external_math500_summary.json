@@ -1,0 +1,147 @@
+{
+  "evaluation_setting": {
+    "model": "hy3",
+    "evaluation_mode": "workbuddy_hy3_model_benchmark_external",
+    "process_evaluator": "evaluator-v1-benchmark (frozen)",
+    "answer_checker": "deterministic math-equivalence (frozen logic)",
+    "sample_count": 90,
+    "benchmark_source": "HuggingFaceH4/MATH-500 (external, publicly available)",
+    "sampling_seed": 42,
+    "difficulty_mapping": {
+      "Easy": "MATH level 1-2",
+      "Medium": "MATH level 3-4",
+      "Hard": "MATH level 5"
+    },
+    "disclaimer": "This measures MODEL SOLVING CAPABILITY, distinct from Phase 3.6 (evaluator agreement with AI-consensus pseudo-gold). MATH-500 is an independent, publicly released benchmark, so it is better suited than the synthetic benchmark for capability estimation. However, public benchmark contamination / pretraining exposure cannot be ruled out; this is NOT a guaranteed unseen test."
+  },
+  "overall": {
+    "sample_count": 90,
+    "final_answer_accuracy": 1.0,
+    "process_correct_rate": 1.0,
+    "process_error_rate": 0.0,
+    "cair_count": 0,
+    "cair_rate": 0.0,
+    "average_step_count": 2.6555555555555554
+  },
+  "by_difficulty": {
+    "Easy": {
+      "sample_count": 30,
+      "final_answer_accuracy": 1.0,
+      "process_correct_rate": 1.0,
+      "process_error_rate": 0.0,
+      "cair_rate": 0.0,
+      "average_step_count": 2.433333333333333
+    },
+    "Medium": {
+      "sample_count": 30,
+      "final_answer_accuracy": 1.0,
+      "process_correct_rate": 1.0,
+      "process_error_rate": 0.0,
+      "cair_rate": 0.0,
+      "average_step_count": 2.6
+    },
+    "Hard": {
+      "sample_count": 30,
+      "final_answer_accuracy": 1.0,
+      "process_correct_rate": 1.0,
+      "process_error_rate": 0.0,
+      "cair_rate": 0.0,
+      "average_step_count": 2.933333333333333
+    }
+  },
+  "by_domain": {
+    "algebra": {
+      "sample_count": 24,
+      "final_answer_accuracy": 1.0,
+      "process_correct_rate": 1.0,
+      "process_error_rate": 0.0,
+      "cair_rate": 0.0,
+      "average_step_count": 2.5
+    },
+    "geometry": {
+      "sample_count": 10,
+      "final_answer_accuracy": 1.0,
+      "process_correct_rate": 1.0,
+      "process_error_rate": 0.0,
+      "cair_rate": 0.0,
+      "average_step_count": 2.8
+    },
+    "precalculus": {
+      "sample_count": 14,
+      "final_answer_accuracy": 1.0,
+      "process_correct_rate": 1.0,
+      "process_error_rate": 0.0,
+      "cair_rate": 0.0,
+      "average_step_count": 3.0
+    },
+    "intermediate algebra": {
+      "sample_count": 16,
+      "final_answer_accuracy": 1.0,
+      "process_correct_rate": 1.0,
+      "process_error_rate": 0.0,
+      "cair_rate": 0.0,
+      "average_step_count": 2.875
+    },
+    "prealgebra": {
+      "sample_count": 9,
+      "final_answer_accuracy": 1.0,
+      "process_correct_rate": 1.0,
+      "process_error_rate": 0.0,
+      "cair_rate": 0.0,
+      "average_step_count": 2.0
+    },
+    "counting & probability": {
+      "sample_count": 7,
+      "final_answer_accuracy": 1.0,
+      "process_correct_rate": 1.0,
+      "process_error_rate": 0.0,
+      "cair_rate": 0.0,
+      "average_step_count": 2.5714285714285716
+    },
+    "number theory": {
+      "sample_count": 10,
+      "final_answer_accuracy": 1.0,
+      "process_correct_rate": 1.0,
+      "process_error_rate": 0.0,
+      "cair_rate": 0.0,
+      "average_step_count": 2.7
+    }
+  },
+  "error_type_counts": {
+    "E01_PROBLEM_MISREAD": 0,
+    "E02_CONDITION_OMISSION": 0,
+    "E03_CONCEPT_ERROR": 0,
+    "E04_FORMULA_MISUSE": 0,
+    "E05_INVALID_INFERENCE": 0,
+    "E06_CALCULATION_ERROR": 0,
+    "E07_LOGIC_GAP": 0,
+    "E08_CONTRADICTION": 0,
+    "E09_HALLUCINATION": 0,
+    "UNKNOWN": 0
+  },
+  "quadrants": {
+    "A": 90,
+    "B": 0,
+    "C": 0,
+    "D": 0
+  },
+  "quadrants_by_difficulty": {
+    "Easy": {
+      "A": 30
+    },
+    "Medium": {
+      "A": 30
+    },
+    "Hard": {
+      "A": 30
+    }
+  },
+  "difficulty_degradation": {
+    "answer_accuracy_drop_easy_to_medium": 0.0,
+    "answer_accuracy_drop_medium_to_hard": 0.0,
+    "process_drop_easy_to_medium": 0.0,
+    "process_drop_medium_to_hard": 0.0,
+    "max_answer_accuracy_drop_transition": "Easy->Medium",
+    "max_process_drop_transition": "Easy->Medium"
+  }
+}

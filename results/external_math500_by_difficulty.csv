@@ -1,0 +1,4 @@
+difficulty,sample_count,final_answer_accuracy,process_correct_rate,process_error_rate,cair_rate,average_step_count
+Easy,30,1.0000,1.0000,0.0000,0.0000,2.4333
+Medium,30,1.0000,1.0000,0.0000,0.0000,2.6000
+Hard,30,1.0000,1.0000,0.0000,0.0000,2.9333

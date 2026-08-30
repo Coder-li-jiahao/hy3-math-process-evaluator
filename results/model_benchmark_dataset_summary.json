@@ -1,0 +1,34 @@
+{
+  "sample_count": 90,
+  "unique_id_count": 90,
+  "difficulty_distribution": {
+    "Easy": 30,
+    "Medium": 30,
+    "Hard": 30
+  },
+  "domain_distribution": {
+    "arithmetic": 6,
+    "word problems": 6,
+    "algebra": 11,
+    "geometry": 14,
+    "sequences": 8,
+    "number theory": 12,
+    "equations": 4,
+    "functions": 7,
+    "probability": 8,
+    "combinatorics": 8,
+    "calculus": 6
+  },
+  "source_distribution": {
+    "synthetic_project_benchmark": 90
+  },
+  "duplicate_count": 0,
+  "checks": {
+    "sample_count_eq_90": true,
+    "unique_id_eq_90": true,
+    "easy_eq_30": true,
+    "medium_eq_30": true,
+    "hard_eq_30": true,
+    "duplicate_problem_eq_0": true
+  }
+}

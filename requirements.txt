@@ -12,3 +12,6 @@ sympy>=1.12
 
 # Phase 2：统一评测数据结构（SolutionStep / EvaluationResult）
 pydantic>=2.0
+
+# Phase 4：交互式 Web Demo（Streamlit）
+streamlit>=1.30.0

@@ -1,0 +1,12 @@
+domain,sample_count,final_answer_accuracy,process_correct_rate,process_error_rate,cair_rate,average_step_count
+algebra,11,1.0,1.0,0.0,0.0,2.36
+arithmetic,6,1.0,1.0,0.0,0.0,2.0
+calculus,6,1.0,1.0,0.0,0.0,2.0
+combinatorics,8,1.0,1.0,0.0,0.0,2.0
+equations,4,1.0,1.0,0.0,0.0,3.0
+functions,7,1.0,1.0,0.0,0.0,2.0
+geometry,14,1.0,1.0,0.0,0.0,2.0
+number theory,12,1.0,1.0,0.0,0.0,2.17
+probability,8,1.0,1.0,0.0,0.0,2.75
+sequences,8,1.0,1.0,0.0,0.0,2.25
+word problems,6,1.0,1.0,0.0,0.0,3.0

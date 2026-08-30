@@ -1,0 +1,4 @@
+difficulty,n,answer_unanimous_rate,process_unanimous_rate,localization_unanimous_rate,first_error_step_unanimous_rate,classification_unanimous_rate,cair_unanimous_rate
+Easy,6,1.0,1.0,1.0,1.0,1.0,1.0
+Medium,8,1.0,1.0,1.0,1.0,1.0,1.0
+Hard,6,1.0,1.0,1.0,1.0,1.0,1.0

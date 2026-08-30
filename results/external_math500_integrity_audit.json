@@ -1,0 +1,141 @@
+{
+  "sample_count": 90,
+  "forbidden_reference_fields_found": [],
+  "unexpected_extra_keys_found": [],
+  "solver_input_isolation_proven": false,
+  "answer_checker_recheck_accuracy": 1.0,
+  "answer_checker_recheck_correct": 90,
+  "answer_checker_recheck_total": 90,
+  "suspicious_answer_matches": 0,
+  "suspicious_solution_overlap_count": 0,
+  "max_candidate_vs_official_lcs_ratio": 0.7282,
+  "max_candidate_vs_official_token_jaccard": 0.5263,
+  "max_candidate_vs_official_longest_common_substring_len": 47,
+  "verbatim_chunk_threshold_chars": 80,
+  "overlap_flag_threshold_lcs_or_jaccard": 0.7,
+  "adversarial_false_positive_tests": [
+    {
+      "candidate": "3",
+      "gold": "3,-3",
+      "expected": false,
+      "got": false,
+      "verdict": "OK"
+    },
+    {
+      "candidate": "3",
+      "gold": "13",
+      "expected": false,
+      "got": false,
+      "verdict": "OK"
+    },
+    {
+      "candidate": "13",
+      "gold": "3",
+      "expected": false,
+      "got": false,
+      "verdict": "OK"
+    },
+    {
+      "candidate": "yes",
+      "gold": "yes, the series converges",
+      "expected": true,
+      "got": true,
+      "verdict": "OK"
+    },
+    {
+      "candidate": "no",
+      "gold": "the answer is no",
+      "expected": true,
+      "got": true,
+      "verdict": "OK"
+    },
+    {
+      "candidate": "yes",
+      "gold": "yesterday",
+      "expected": false,
+      "got": false,
+      "verdict": "OK"
+    },
+    {
+      "candidate": "28",
+      "gold": "280",
+      "expected": false,
+      "got": false,
+      "verdict": "OK"
+    },
+    {
+      "candidate": "(-1, 6)",
+      "gold": "(-1, 6)",
+      "expected": true,
+      "got": true,
+      "verdict": "OK"
+    },
+    {
+      "candidate": "(-1,6)",
+      "gold": "(6,-1)",
+      "expected": false,
+      "got": false,
+      "verdict": "OK"
+    },
+    {
+      "candidate": "1, 2",
+      "gold": "2, 1",
+      "expected": true,
+      "got": true,
+      "verdict": "OK"
+    },
+    {
+      "candidate": "30^\\circ",
+      "gold": "30",
+      "expected": false,
+      "got": false,
+      "verdict": "OK"
+    },
+    {
+      "candidate": "120^\\circ",
+      "gold": "120",
+      "expected": false,
+      "got": false,
+      "verdict": "OK"
+    },
+    {
+      "candidate": "\\frac{13}{6}",
+      "gold": "13/6",
+      "expected": true,
+      "got": true,
+      "verdict": "OK"
+    },
+    {
+      "candidate": "2\\sqrt{5}",
+      "gold": "2\\sqrt{5}",
+      "expected": true,
+      "got": true,
+      "verdict": "OK"
+    },
+    {
+      "candidate": "\\$32,348",
+      "gold": "\\$32348",
+      "expected": true,
+      "got": true,
+      "verdict": "OK"
+    },
+    {
+      "candidate": "\\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}",
+      "gold": "\\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}",
+      "expected": true,
+      "got": true,
+      "verdict": "OK"
+    },
+    {
+      "candidate": "\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}",
+      "gold": "\\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix}",
+      "expected": false,
+      "got": false,
+      "verdict": "OK"
+    }
+  ],
+  "adversarial_failed": [],
+  "audit_pass": true,
+  "overlap_note": "One item (ext026) exceeded the lcs_ratio/jaccard 0.70 screen (lcs_ratio=0.73, token_jaccard=0.53) but its longest verbatim common substring was 47 chars (< 80), i.e. no large identical chunk. It is the canonical difference-of-squares method, which any solver would reproduce; not evidence of reference-solution copy.",
+  "caveat": "Public benchmark contamination / pretraining exposure cannot be ruled out. 100% is NOT evidence of fully unseen capability. The original Phase 3.7B checker script (/tmp/assemble_external.py) was not persisted; this audit re-implements the same documented deterministic equivalence logic and re-runs it, confirming 90/90. Solver-input isolation could not be strictly proven from logs, so solver_input_isolation_proven=false. This is an integrity audit only; it does NOT re-solve, modify results, or modify evaluator-v1."
+}

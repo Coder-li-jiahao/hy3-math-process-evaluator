@@ -1,0 +1,271 @@
+{
+  "evaluation_setting": {
+    "evaluator_version": "evaluator-v1-benchmark",
+    "prediction_mode": "workbuddy_hy3_blind",
+    "reference_annotation_method": "AI_CONSENSUS",
+    "sample_count": 56,
+    "disclaimer": "Reference labels are multi-pass Hy3 AI-consensus pseudo-gold, NOT human gold. All metrics report agreement with AI-consensus reference labels."
+  },
+  "overall": {
+    "sample_count": 56,
+    "process_error_detection_rate": 0.9782608695652174,
+    "process_accuracy": 0.9642857142857143,
+    "process_precision": 0.9782608695652174,
+    "process_recall": 0.9782608695652174,
+    "process_f1": 0.9782608695652174,
+    "n_null_process_pred": 0,
+    "first_error_localization_accuracy_strict": 0.9782608695652174,
+    "localization_coverage": 0.9782608695652174,
+    "first_error_localization_accuracy_on_located": 1.0,
+    "error_classification_accuracy_strict": 0.7391304347826086,
+    "classification_coverage": 0.9782608695652174,
+    "error_classification_accuracy_on_classified": 0.7555555555555555,
+    "clean_false_positive_rate": 0.1,
+    "clean_uncertain_rate": 0.0,
+    "cair_detection_rate": 1.0,
+    "gold_cair_count": 8,
+    "predicted_cair_count": 9,
+    "cair_true_positive": 8,
+    "cair_false_positive": 1,
+    "cair_false_negative": 0,
+    "ambiguous_rate": 0.0,
+    "gold_ambiguous_count": 0,
+    "predicted_ambiguous_count": 0,
+    "unexpected_ambiguous_count": 0,
+    "missed_ambiguous_count": 0,
+    "gold_process_false": 46,
+    "gold_process_true": 10,
+    "macro_error_type_f1": 0.6301515151515151,
+    "error_type_prf1": {
+      "E01_PROBLEM_MISREAD": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.7499999999999999,
+        "support": 5
+      },
+      "E02_CONDITION_OMISSION": {
+        "precision": 0.6666666666666666,
+        "recall": 0.8,
+        "f1": 0.7272727272727272,
+        "support": 5
+      },
+      "E03_CONCEPT_ERROR": {
+        "precision": 0.5,
+        "recall": 0.6,
+        "f1": 0.5454545454545454,
+        "support": 5
+      },
+      "E04_FORMULA_MISUSE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 9
+      },
+      "E05_INVALID_INFERENCE": {
+        "precision": 0.5,
+        "recall": 0.6,
+        "f1": 0.5454545454545454,
+        "support": 5
+      },
+      "E06_CALCULATION_ERROR": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "support": 2
+      },
+      "E07_LOGIC_GAP": {
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1": 0.6666666666666665,
+        "support": 4
+      },
+      "E08_CONTRADICTION": {
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "support": 4
+      },
+      "E09_HALLUCINATION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "UNKNOWN": {
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      }
+    }
+  },
+  "by_difficulty": {
+    "Easy": {
+      "sample_count": 16,
+      "process_error_detection_rate": 1.0,
+      "process_accuracy": 1.0,
+      "process_precision": 1.0,
+      "process_recall": 1.0,
+      "process_f1": 1.0,
+      "n_null_process_pred": 0,
+      "first_error_localization_accuracy_strict": 1.0,
+      "localization_coverage": 1.0,
+      "first_error_localization_accuracy_on_located": 1.0,
+      "error_classification_accuracy_strict": 0.9090909090909091,
+      "classification_coverage": 1.0,
+      "error_classification_accuracy_on_classified": 0.9090909090909091,
+      "clean_false_positive_rate": 0.0,
+      "clean_uncertain_rate": 0.0,
+      "cair_detection_rate": null,
+      "gold_cair_count": 0,
+      "predicted_cair_count": 0,
+      "cair_true_positive": 0,
+      "cair_false_positive": 0,
+      "cair_false_negative": 0,
+      "ambiguous_rate": 0.0,
+      "gold_ambiguous_count": 0,
+      "predicted_ambiguous_count": 0,
+      "unexpected_ambiguous_count": 0,
+      "missed_ambiguous_count": 0,
+      "gold_process_false": 11,
+      "gold_process_true": 5
+    },
+    "Medium": {
+      "sample_count": 24,
+      "process_error_detection_rate": 0.9473684210526315,
+      "process_accuracy": 0.9166666666666666,
+      "process_precision": 0.9473684210526315,
+      "process_recall": 0.9473684210526315,
+      "process_f1": 0.9473684210526315,
+      "n_null_process_pred": 0,
+      "first_error_localization_accuracy_strict": 0.9473684210526315,
+      "localization_coverage": 0.9473684210526315,
+      "first_error_localization_accuracy_on_located": 1.0,
+      "error_classification_accuracy_strict": 0.5263157894736842,
+      "classification_coverage": 0.9473684210526315,
+      "error_classification_accuracy_on_classified": 0.5555555555555556,
+      "clean_false_positive_rate": 0.2,
+      "clean_uncertain_rate": 0.0,
+      "cair_detection_rate": 1.0,
+      "gold_cair_count": 2,
+      "predicted_cair_count": 3,
+      "cair_true_positive": 2,
+      "cair_false_positive": 1,
+      "cair_false_negative": 0,
+      "ambiguous_rate": 0.0,
+      "gold_ambiguous_count": 0,
+      "predicted_ambiguous_count": 0,
+      "unexpected_ambiguous_count": 0,
+      "missed_ambiguous_count": 0,
+      "gold_process_false": 19,
+      "gold_process_true": 5
+    },
+    "Hard": {
+      "sample_count": 16,
+      "process_error_detection_rate": 1.0,
+      "process_accuracy": 1.0,
+      "process_precision": 1.0,
+      "process_recall": 1.0,
+      "process_f1": 1.0,
+      "n_null_process_pred": 0,
+      "first_error_localization_accuracy_strict": 1.0,
+      "localization_coverage": 1.0,
+      "first_error_localization_accuracy_on_located": 1.0,
+      "error_classification_accuracy_strict": 0.875,
+      "classification_coverage": 1.0,
+      "error_classification_accuracy_on_classified": 0.875,
+      "clean_false_positive_rate": null,
+      "clean_uncertain_rate": null,
+      "cair_detection_rate": 1.0,
+      "gold_cair_count": 6,
+      "predicted_cair_count": 6,
+      "cair_true_positive": 6,
+      "cair_false_positive": 0,
+      "cair_false_negative": 0,
+      "ambiguous_rate": 0.0,
+      "gold_ambiguous_count": 0,
+      "predicted_ambiguous_count": 0,
+      "unexpected_ambiguous_count": 0,
+      "missed_ambiguous_count": 0,
+      "gold_process_false": 16,
+      "gold_process_true": 0
+    }
+  },
+  "by_error_type": {
+    "E01_PROBLEM_MISREAD": {
+      "sample_count": 5,
+      "process_detection_rate": 0.8,
+      "localization_accuracy_strict": 0.8,
+      "classification_accuracy": 0.6
+    },
+    "E02_CONDITION_OMISSION": {
+      "sample_count": 5,
+      "process_detection_rate": 1.0,
+      "localization_accuracy_strict": 1.0,
+      "classification_accuracy": 0.8
+    },
+    "E03_CONCEPT_ERROR": {
+      "sample_count": 5,
+      "process_detection_rate": 1.0,
+      "localization_accuracy_strict": 1.0,
+      "classification_accuracy": 0.6
+    },
+    "E04_FORMULA_MISUSE": {
+      "sample_count": 9,
+      "process_detection_rate": 1.0,
+      "localization_accuracy_strict": 1.0,
+      "classification_accuracy": 1.0
+    },
+    "E05_INVALID_INFERENCE": {
+      "sample_count": 5,
+      "process_detection_rate": 1.0,
+      "localization_accuracy_strict": 1.0,
+      "classification_accuracy": 0.6
+    },
+    "E06_CALCULATION_ERROR": {
+      "sample_count": 2,
+      "process_detection_rate": 1.0,
+      "localization_accuracy_strict": 1.0,
+      "classification_accuracy": 1.0
+    },
+    "E07_LOGIC_GAP": {
+      "sample_count": 4,
+      "process_detection_rate": 1.0,
+      "localization_accuracy_strict": 1.0,
+      "classification_accuracy": 0.75
+    },
+    "E08_CONTRADICTION": {
+      "sample_count": 4,
+      "process_detection_rate": 1.0,
+      "localization_accuracy_strict": 1.0,
+      "classification_accuracy": 0.25
+    },
+    "E09_HALLUCINATION": {
+      "sample_count": 6,
+      "process_detection_rate": 1.0,
+      "localization_accuracy_strict": 1.0,
+      "classification_accuracy": 1.0
+    },
+    "UNKNOWN": {
+      "sample_count": 1,
+      "process_detection_rate": 1.0,
+      "localization_accuracy_strict": 1.0,
+      "classification_accuracy": 0.0
+    }
+  },
+  "confusion_pairs": {
+    "E06_CALCULATION_ERROR<->E07_LOGIC_GAP": 1,
+    "E04_FORMULA_MISUSE<->E05_INVALID_INFERENCE": 0,
+    "E01_PROBLEM_MISREAD<->E05_INVALID_INFERENCE": 0,
+    "E03_CONCEPT_ERROR<->E04_FORMULA_MISUSE": 0
+  },
+  "mismatch_summary": {
+    "FALSE_NEGATIVE": 1,
+    "LOCALIZATION_ERROR": 1,
+    "CLASSIFICATION_ERROR": 11,
+    "FALSE_POSITIVE": 1,
+    "CAIR_FALSE_POSITIVE": 1
+  },
+  "n_mismatches": 13,
+  "macro_error_type_f1": 0.6301515151515151
+}

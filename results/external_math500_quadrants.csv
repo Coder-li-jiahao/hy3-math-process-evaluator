@@ -1,0 +1,17 @@
+difficulty,quadrant,count,proportion
+Easy,A,30,1.0000
+Easy,B,0,0.0000
+Easy,C,0,0.0000
+Easy,D,0,0.0000
+Medium,A,30,1.0000
+Medium,B,0,0.0000
+Medium,C,0,0.0000
+Medium,D,0,0.0000
+Hard,A,30,1.0000
+Hard,B,0,0.0000
+Hard,C,0,0.0000
+Hard,D,0,0.0000
+ALL,A,90,1.0000
+ALL,B,0,0.0000
+ALL,C,0,0.0000
+ALL,D,0,0.0000

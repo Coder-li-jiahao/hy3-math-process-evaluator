@@ -1,0 +1,542 @@
+[
+  {
+    "id": "mb001",
+    "final_answer": "51",
+    "gold_answer": "51",
+    "answer_correct": true
+  },
+  {
+    "id": "mb002",
+    "final_answer": "55",
+    "gold_answer": "55",
+    "answer_correct": true
+  },
+  {
+    "id": "mb003",
+    "final_answer": "101",
+    "gold_answer": "101",
+    "answer_correct": true
+  },
+  {
+    "id": "mb004",
+    "final_answer": "106",
+    "gold_answer": "106",
+    "answer_correct": true
+  },
+  {
+    "id": "mb005",
+    "final_answer": "39",
+    "gold_answer": "39",
+    "answer_correct": true
+  },
+  {
+    "id": "mb006",
+    "final_answer": "48",
+    "gold_answer": "48",
+    "answer_correct": true
+  },
+  {
+    "id": "mb007",
+    "final_answer": "45",
+    "gold_answer": "45",
+    "answer_correct": true
+  },
+  {
+    "id": "mb008",
+    "final_answer": "44",
+    "gold_answer": "44",
+    "answer_correct": true
+  },
+  {
+    "id": "mb009",
+    "final_answer": "30",
+    "gold_answer": "30",
+    "answer_correct": true
+  },
+  {
+    "id": "mb010",
+    "final_answer": "43",
+    "gold_answer": "43",
+    "answer_correct": true
+  },
+  {
+    "id": "mb011",
+    "final_answer": "40",
+    "gold_answer": "40",
+    "answer_correct": true
+  },
+  {
+    "id": "mb012",
+    "final_answer": "43",
+    "gold_answer": "43",
+    "answer_correct": true
+  },
+  {
+    "id": "mb013",
+    "final_answer": "1.875",
+    "gold_answer": "1.875",
+    "answer_correct": true
+  },
+  {
+    "id": "mb014",
+    "final_answer": "3.6",
+    "gold_answer": "3.6",
+    "answer_correct": true
+  },
+  {
+    "id": "mb015",
+    "final_answer": "6/7",
+    "gold_answer": "0.8571428571428571",
+    "answer_correct": true
+  },
+  {
+    "id": "mb016",
+    "final_answer": "1/3",
+    "gold_answer": "0.3333333333333333",
+    "answer_correct": true
+  },
+  {
+    "id": "mb017",
+    "final_answer": "4",
+    "gold_answer": "4",
+    "answer_correct": true
+  },
+  {
+    "id": "mb018",
+    "final_answer": "42",
+    "gold_answer": "42",
+    "answer_correct": true
+  },
+  {
+    "id": "mb019",
+    "final_answer": "30",
+    "gold_answer": "30",
+    "answer_correct": true
+  },
+  {
+    "id": "mb020",
+    "final_answer": "198",
+    "gold_answer": "198",
+    "answer_correct": true
+  },
+  {
+    "id": "mb021",
+    "final_answer": "66",
+    "gold_answer": "66",
+    "answer_correct": true
+  },
+  {
+    "id": "mb022",
+    "final_answer": "27",
+    "gold_answer": "27",
+    "answer_correct": true
+  },
+  {
+    "id": "mb023",
+    "final_answer": "43",
+    "gold_answer": "43",
+    "answer_correct": true
+  },
+  {
+    "id": "mb024",
+    "final_answer": "48",
+    "gold_answer": "48",
+    "answer_correct": true
+  },
+  {
+    "id": "mb025",
+    "final_answer": "34",
+    "gold_answer": "34",
+    "answer_correct": true
+  },
+  {
+    "id": "mb026",
+    "final_answer": "27",
+    "gold_answer": "27",
+    "answer_correct": true
+  },
+  {
+    "id": "mb027",
+    "final_answer": "even",
+    "gold_answer": "even",
+    "answer_correct": true
+  },
+  {
+    "id": "mb028",
+    "final_answer": "6",
+    "gold_answer": "6",
+    "answer_correct": true
+  },
+  {
+    "id": "mb029",
+    "final_answer": "odd",
+    "gold_answer": "odd",
+    "answer_correct": true
+  },
+  {
+    "id": "mb030",
+    "final_answer": "5",
+    "gold_answer": "5",
+    "answer_correct": true
+  },
+  {
+    "id": "mb031",
+    "final_answer": "-8, 4",
+    "gold_answer": "-8, 4",
+    "answer_correct": true
+  },
+  {
+    "id": "mb032",
+    "final_answer": "-3, 7",
+    "gold_answer": "-3, 7",
+    "answer_correct": true
+  },
+  {
+    "id": "mb033",
+    "final_answer": "4, 7",
+    "gold_answer": "4, 7",
+    "answer_correct": true
+  },
+  {
+    "id": "mb034",
+    "final_answer": "-2, 3",
+    "gold_answer": "-2, 3",
+    "answer_correct": true
+  },
+  {
+    "id": "mb035",
+    "final_answer": "-3, 0",
+    "gold_answer": "-3, 0",
+    "answer_correct": true
+  },
+  {
+    "id": "mb036",
+    "final_answer": "-1, 1",
+    "gold_answer": "-1, 1",
+    "answer_correct": true
+  },
+  {
+    "id": "mb037",
+    "final_answer": "x=-2, y=-3",
+    "gold_answer": "x=-2, y=-3",
+    "answer_correct": true
+  },
+  {
+    "id": "mb038",
+    "final_answer": "x=6, y=4",
+    "gold_answer": "x=6, y=4",
+    "answer_correct": true
+  },
+  {
+    "id": "mb039",
+    "final_answer": "x=4, y=6",
+    "gold_answer": "x=4, y=6",
+    "answer_correct": true
+  },
+  {
+    "id": "mb040",
+    "final_answer": "x=-6, y=2",
+    "gold_answer": "x=-6, y=2",
+    "answer_correct": true
+  },
+  {
+    "id": "mb041",
+    "final_answer": "39",
+    "gold_answer": "39",
+    "answer_correct": true
+  },
+  {
+    "id": "mb042",
+    "final_answer": "49",
+    "gold_answer": "49",
+    "answer_correct": true
+  },
+  {
+    "id": "mb043",
+    "final_answer": "20",
+    "gold_answer": "20",
+    "answer_correct": true
+  },
+  {
+    "id": "mb044",
+    "final_answer": "80",
+    "gold_answer": "80",
+    "answer_correct": true
+  },
+  {
+    "id": "mb045",
+    "final_answer": "9",
+    "gold_answer": "9",
+    "answer_correct": true
+  },
+  {
+    "id": "mb046",
+    "final_answer": "36*pi",
+    "gold_answer": "36*pi",
+    "answer_correct": true
+  },
+  {
+    "id": "mb047",
+    "final_answer": "63",
+    "gold_answer": "63",
+    "answer_correct": true
+  },
+  {
+    "id": "mb048",
+    "final_answer": "64*pi",
+    "gold_answer": "64*pi",
+    "answer_correct": true
+  },
+  {
+    "id": "mb049",
+    "final_answer": "117",
+    "gold_answer": "117",
+    "answer_correct": true
+  },
+  {
+    "id": "mb050",
+    "final_answer": "1/2",
+    "gold_answer": "1/2",
+    "answer_correct": true
+  },
+  {
+    "id": "mb051",
+    "final_answer": "1/2",
+    "gold_answer": "1/2",
+    "answer_correct": true
+  },
+  {
+    "id": "mb052",
+    "final_answer": "5/6",
+    "gold_answer": "5/6",
+    "answer_correct": true
+  },
+  {
+    "id": "mb053",
+    "final_answer": "1/6",
+    "gold_answer": "1/6",
+    "answer_correct": true
+  },
+  {
+    "id": "mb054",
+    "final_answer": "56",
+    "gold_answer": "56",
+    "answer_correct": true
+  },
+  {
+    "id": "mb055",
+    "final_answer": "495",
+    "gold_answer": "495",
+    "answer_correct": true
+  },
+  {
+    "id": "mb056",
+    "final_answer": "70",
+    "gold_answer": "70",
+    "answer_correct": true
+  },
+  {
+    "id": "mb057",
+    "final_answer": "495",
+    "gold_answer": "495",
+    "answer_correct": true
+  },
+  {
+    "id": "mb058",
+    "final_answer": "1",
+    "gold_answer": "1",
+    "answer_correct": true
+  },
+  {
+    "id": "mb059",
+    "final_answer": "yes",
+    "gold_answer": "yes",
+    "answer_correct": true
+  },
+  {
+    "id": "mb060",
+    "final_answer": "5",
+    "gold_answer": "5",
+    "answer_correct": true
+  },
+  {
+    "id": "mb061",
+    "final_answer": "62",
+    "gold_answer": "62",
+    "answer_correct": true
+  },
+  {
+    "id": "mb062",
+    "final_answer": "256/3",
+    "gold_answer": "256/3",
+    "answer_correct": true
+  },
+  {
+    "id": "mb063",
+    "final_answer": "18",
+    "gold_answer": "18",
+    "answer_correct": true
+  },
+  {
+    "id": "mb064",
+    "final_answer": "3",
+    "gold_answer": "3",
+    "answer_correct": true
+  },
+  {
+    "id": "mb065",
+    "final_answer": "24",
+    "gold_answer": "24",
+    "answer_correct": true
+  },
+  {
+    "id": "mb066",
+    "final_answer": "144",
+    "gold_answer": "144",
+    "answer_correct": true
+  },
+  {
+    "id": "mb067",
+    "final_answer": "3/10",
+    "gold_answer": "3/10",
+    "answer_correct": true
+  },
+  {
+    "id": "mb068",
+    "final_answer": "19/217",
+    "gold_answer": "19/217",
+    "answer_correct": true
+  },
+  {
+    "id": "mb069",
+    "final_answer": "2/11",
+    "gold_answer": "2/11",
+    "answer_correct": true
+  },
+  {
+    "id": "mb070",
+    "final_answer": "5/12",
+    "gold_answer": "5/12",
+    "answer_correct": true
+  },
+  {
+    "id": "mb071",
+    "final_answer": "120",
+    "gold_answer": "120",
+    "answer_correct": true
+  },
+  {
+    "id": "mb072",
+    "final_answer": "360",
+    "gold_answer": "360",
+    "answer_correct": true
+  },
+  {
+    "id": "mb073",
+    "final_answer": "84",
+    "gold_answer": "84",
+    "answer_correct": true
+  },
+  {
+    "id": "mb074",
+    "final_answer": "6",
+    "gold_answer": "6",
+    "answer_correct": true
+  },
+  {
+    "id": "mb075",
+    "final_answer": "4",
+    "gold_answer": "4",
+    "answer_correct": true
+  },
+  {
+    "id": "mb076",
+    "final_answer": "385",
+    "gold_answer": "385",
+    "answer_correct": true
+  },
+  {
+    "id": "mb077",
+    "final_answer": "2",
+    "gold_answer": "2",
+    "answer_correct": true
+  },
+  {
+    "id": "mb078",
+    "final_answer": "yes",
+    "gold_answer": "yes",
+    "answer_correct": true
+  },
+  {
+    "id": "mb079",
+    "final_answer": "21",
+    "gold_answer": "21",
+    "answer_correct": true
+  },
+  {
+    "id": "mb080",
+    "final_answer": "125",
+    "gold_answer": "125",
+    "answer_correct": true
+  },
+  {
+    "id": "mb081",
+    "final_answer": "24",
+    "gold_answer": "24",
+    "answer_correct": true
+  },
+  {
+    "id": "mb082",
+    "final_answer": "32/3*pi",
+    "gold_answer": "32/3*pi",
+    "answer_correct": true
+  },
+  {
+    "id": "mb083",
+    "final_answer": "1/2",
+    "gold_answer": "1/2",
+    "answer_correct": true
+  },
+  {
+    "id": "mb084",
+    "final_answer": "39",
+    "gold_answer": "39",
+    "answer_correct": true
+  },
+  {
+    "id": "mb085",
+    "final_answer": "192",
+    "gold_answer": "192",
+    "answer_correct": true
+  },
+  {
+    "id": "mb086",
+    "final_answer": "55",
+    "gold_answer": "55",
+    "answer_correct": true
+  },
+  {
+    "id": "mb087",
+    "final_answer": "80",
+    "gold_answer": "80",
+    "answer_correct": true
+  },
+  {
+    "id": "mb088",
+    "final_answer": "1",
+    "gold_answer": "1",
+    "answer_correct": true
+  },
+  {
+    "id": "mb089",
+    "final_answer": "5/2",
+    "gold_answer": "5/2",
+    "answer_correct": true
+  },
+  {
+    "id": "mb090",
+    "final_answer": "1/2",
+    "gold_answer": "1/2",
+    "answer_correct": true
+  }
+]

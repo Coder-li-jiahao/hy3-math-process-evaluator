@@ -1,0 +1,3 @@
+benchmark,sample_count,answer_accuracy,process_correct_rate,cair_rate
+Synthetic Pipeline Sanity Benchmark,90,1.0000,1.0000,0.0000
+External MATH-500 Capability Benchmark,90,1.0000,1.0000,0.0000

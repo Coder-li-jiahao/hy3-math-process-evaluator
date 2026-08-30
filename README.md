@@ -290,6 +290,23 @@ python scripts/calc_metrics.py results/model_benchmark_results.jsonl
 
 ---
 
+## Run the Demo
+
+运行交互式 Web Demo（Streamlit）：
+
+```bash
+streamlit run app.py
+```
+
+说明：
+- 内置演示案例（Load Example）**无需 API Key 即可完整展示**「最终答案检查 + 过程评估 + 首错定位 + 错误分类 + CAIR 检测」全流程。
+- **Solve + Evaluate（实时）模式**与自定义输入的实时步骤级 Process Judge 需要配置 `HY3_API_KEY`。
+  - Key 仅从环境变量或 Streamlit secrets 读取，绝不硬编码、打印或落盘。
+  - 复制 `.env.example` 为 `.env` 并填入 `HY3_API_KEY` 即可启用实时推理；未配置时页面会明确提示，且**不会伪造任何实时推理结果**。
+- Demo 仅调用已冻结的 `evaluator-v1` 能力，不修改评测算法 / prompt / taxonomy / 正式 metrics。
+
+---
+
 ## 许可证
 
 [MIT](LICENSE) © 2026 愚者

@@ -1,0 +1,16 @@
+id,source_id,candidate_final_answer,gold_answer,normalized_candidate,normalized_gold,equality_decision
+ext082,test/precalculus/1202.json,27,27,27,27,MATCH
+ext015,test/geometry/802.json,12,12,12,12,MATCH
+ext004,test/algebra/109.json,0,0,0,0,MATCH
+ext036,test/algebra/435.json,25,25,25,25,MATCH
+ext032,test/precalculus/920.json,\begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix},\begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix},pmatrix-1&0\0&-1pmatrix,pmatrix-1&0\0&-1pmatrix,MATCH
+ext029,test/counting_and_probability/190.json,6,6,6,6,MATCH
+ext018,test/algebra/2476.json,10,10,10,10,MATCH
+ext014,test/intermediate_algebra/149.json,22,22,22,22,MATCH
+ext087,test/precalculus/44.json,120^\circ,120^\circ,120deg,120deg,MATCH
+ext070,test/prealgebra/1297.json,9,9,9,9,MATCH
+ext012,test/algebra/864.json,"(-1,6)","(-1,6)",(-16),(-16),MATCH
+ext076,test/precalculus/1133.json,3R^2,3R^2,3r^2,3r^2,MATCH
+ext055,test/geometry/465.json,120,120,120,120,MATCH
+ext005,test/intermediate_algebra/991.json,3,3,3,3,MATCH
+ext028,test/geometry/73.json,4,4,4,4,MATCH

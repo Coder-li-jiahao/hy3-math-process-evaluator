@@ -1,0 +1,4 @@
+difficulty,sample_count,process_accuracy,process_error_detection_rate,first_error_localization_accuracy_strict,localization_coverage,error_classification_accuracy_strict,classification_coverage,clean_false_positive_rate,cair_detection_rate
+Easy,16,1.0,1.0,1.0,1.0,0.9090909090909091,1.0,0.0,
+Medium,24,0.9166666666666666,0.9473684210526315,0.9473684210526315,0.9473684210526315,0.5263157894736842,0.9473684210526315,0.2,1.0
+Hard,16,1.0,1.0,1.0,1.0,0.875,1.0,,1.0

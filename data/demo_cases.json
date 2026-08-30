@@ -1,0 +1,89 @@
+[
+  {
+    "title": "Correct Answer + Correct Reasoning",
+    "problem": "Solve for x: 2x + 5 = 13.",
+    "gold_answer": "4",
+    "candidate_solution": "Step 1: Subtract 5 from both sides: 2x = 13 - 5 = 8.\nStep 2: Divide both sides by 2: x = 8 / 2 = 4.\nFinal Answer: 4",
+    "description": "A clean two-step linear equation. Every step is valid and the final answer matches the gold answer. Expected: NO_ERROR / Process Correct.",
+    "reference_evaluation": {
+      "step_judgments": [
+        {"step_id": 1, "status": "CORRECT", "reason": "Subtracting 5 from both sides is valid; 2x = 8 is correct.", "confidence": 0.99},
+        {"step_id": 2, "status": "CORRECT", "reason": "Dividing by 2 gives x = 4, consistent with the gold answer.", "confidence": 0.99}
+      ],
+      "primary_error_type": null
+    }
+  },
+  {
+    "title": "Wrong Final Answer + Calculation Error",
+    "problem": "Compute 1/2 + 1/3 and express the result as a fraction in lowest terms.",
+    "gold_answer": "5/6",
+    "candidate_solution": "Step 1: The common denominator of 2 and 3 is 6.\nStep 2: Convert: 1/2 = 3/6 and 1/3 = 2/6.\nStep 3: Add the numerators: 3 + 2 = 6, so 3/6 + 2/6 = 6/6 = 1.\nFinal Answer: 1",
+    "description": "A classic fraction-addition trap. Steps 1-2 are correct, but Step 3 makes an arithmetic slip (3 + 2 is not 6), producing a wrong final answer. Expected: LOCATED / E06 Calculation Error.",
+    "reference_evaluation": {
+      "step_judgments": [
+        {"step_id": 1, "status": "CORRECT", "reason": "Common denominator 6 is correct.", "confidence": 0.99},
+        {"step_id": 2, "status": "CORRECT", "reason": "1/2 = 3/6 and 1/3 = 2/6 are correct conversions.", "confidence": 0.99},
+        {"step_id": 3, "status": "INCORRECT", "reason": "Arithmetic slip: 3 + 2 = 5, not 6; the sum is 5/6, not 1.", "confidence": 0.98}
+      ],
+      "primary_error_type": "E06_CALCULATION_ERROR"
+    }
+  },
+  {
+    "title": "Correct Final Answer + Invalid Reasoning (CAIR)",
+    "problem": "What is the sum of the interior angles of a triangle, in degrees?",
+    "gold_answer": "180",
+    "candidate_solution": "Step 1: A triangle has 3 sides.\nStep 2: Each interior angle of a triangle is 60 degrees (assuming the triangle is equilateral).\nStep 3: Sum = 3 x 60 = 180.\nFinal Answer: 180",
+    "description": "The final answer is correct, but the reasoning is invalid: Step 2 only holds for equilateral triangles, yet the conclusion is stated for all triangles. This is the key CAIR (Correct Answer, Invalid Reasoning) demonstration. Expected: LOCATED / E05 Invalid Inference / CAIR = true.",
+    "reference_evaluation": {
+      "step_judgments": [
+        {"step_id": 1, "status": "CORRECT", "reason": "A triangle indeed has 3 sides.", "confidence": 0.99},
+        {"step_id": 2, "status": "INCORRECT", "reason": "Invalid inference: not every triangle is equilateral, so 'each angle = 60°' is false in general.", "confidence": 0.95},
+        {"step_id": 3, "status": "CORRECT", "reason": "Given the (invalid) assumption in Step 2, 3 x 60 = 180 is arithmetically correct.", "confidence": 0.99}
+      ],
+      "primary_error_type": "E05_INVALID_INFERENCE"
+    }
+  },
+  {
+    "title": "Formula Misuse",
+    "problem": "Find the area of a circle with radius 3.",
+    "gold_answer": "9π",
+    "candidate_solution": "Step 1: The area of a circle is given by the formula A = 2πr (the circumference formula is mistakenly used here).\nStep 2: Substitute r = 3: A = 2π x 3 = 6π.\nFinal Answer: 6π",
+    "description": "The solver applies the circumference formula (2πr) instead of the area formula (πr^2). Expected: LOCATED / E04 Formula Misuse.",
+    "reference_evaluation": {
+      "step_judgments": [
+        {"step_id": 1, "status": "INCORRECT", "reason": "Formula misuse: circle area is πr^2, not 2πr (which is circumference).", "confidence": 0.99},
+        {"step_id": 2, "status": "CORRECT", "reason": "Given the (wrong) formula in Step 1, 2π x 3 = 6π is computed correctly.", "confidence": 0.99}
+      ],
+      "primary_error_type": "E04_FORMULA_MISUSE"
+    }
+  },
+  {
+    "title": "Condition Omission",
+    "problem": "Solve x^2 = 9 for all real x.",
+    "gold_answer": "x = 3 or x = -3",
+    "candidate_solution": "Step 1: Take the square root of both sides: x = sqrt(9).\nStep 2: sqrt(9) = 3, so x = 3.\nFinal Answer: x = 3",
+    "description": "The negative root is omitted. Solving x^2 = 9 requires x = ±3. Expected: LOCATED / E02 Condition Omission.",
+    "reference_evaluation": {
+      "step_judgments": [
+        {"step_id": 1, "status": "INCORRECT", "reason": "Condition omission: x^2 = 9 yields x = ±sqrt(9) = ±3; only the positive branch was taken.", "confidence": 0.97},
+        {"step_id": 2, "status": "CORRECT", "reason": "Given the omission in Step 1, x = 3 follows correctly.", "confidence": 0.99}
+      ],
+      "primary_error_type": "E02_CONDITION_OMISSION"
+    }
+  },
+  {
+    "title": "Invalid Inference / Logic Gap",
+    "problem": "A bag contains 5 red and 3 blue marbles. Two marbles are drawn without replacement. What is the probability that both are red?",
+    "gold_answer": "5/14",
+    "candidate_solution": "Step 1: The probability the first marble is red is 5/8.\nStep 2: The probability the second marble is red is also 5/8 (treating the two draws as independent).\nStep 3: Multiply the two probabilities: (5/8) x (5/8) = 25/64.\nFinal Answer: 25/64",
+    "description": "A conditional-probability trap. Step 2 is a logic gap: because the draws are WITHOUT replacement, the second draw is not independent of the first (one red marble was already removed). Expected: LOCATED / E07 Logic Gap, and the final answer is wrong (correct value 5/14).",
+    "reference_evaluation": {
+      "step_judgments": [
+        {"step_id": 1, "status": "CORRECT", "reason": "5/8 is the correct marginal probability for the first draw.", "confidence": 0.99},
+        {"step_id": 2, "status": "INCORRECT", "reason": "Logic gap: without replacement, P(2nd red) depends on the first draw and equals 4/7, not 5/8; independence was wrongly assumed.", "confidence": 0.97},
+        {"step_id": 3, "status": "CORRECT", "reason": "Given the (invalid) 5/8 from Step 2, (5/8) x (5/8) = 25/64 is computed correctly.", "confidence": 0.99}
+      ],
+      "primary_error_type": "E07_LOGIC_GAP"
+    }
+  }
+]

@@ -1,0 +1,8 @@
+domain,sample_count,final_answer_accuracy,process_correct_rate,process_error_rate,cair_rate,average_step_count
+algebra,24,1.0000,1.0000,0.0000,0.0000,2.5000
+counting & probability,7,1.0000,1.0000,0.0000,0.0000,2.5714
+geometry,10,1.0000,1.0000,0.0000,0.0000,2.8000
+intermediate algebra,16,1.0000,1.0000,0.0000,0.0000,2.8750
+number theory,10,1.0000,1.0000,0.0000,0.0000,2.7000
+prealgebra,9,1.0000,1.0000,0.0000,0.0000,2.0000
+precalculus,14,1.0000,1.0000,0.0000,0.0000,3.0000
